@@ -5,7 +5,6 @@ import {TextInput, type TextInputProps} from '@gravity-ui/uikit';
 import type {JsonSchemaString, NodeEntity} from '../../../core';
 import {EntityContainer} from '../../components';
 import {block, getBooleanValidationState, getValidationState} from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 import './StringInput.scss';
 
@@ -22,17 +21,16 @@ export interface StringInputProps
         | 'onUpdate'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {}
 
 export const StringInput: NodeEntity<JsonSchemaString, StringInputProps> = ({
     input,
     meta,
     props,
+    qa = input.name,
     schema,
     settings,
 }) => {
-    const qaBase = getQaBase(input.name, schema);
     const {disabled} = schema.nodeParameters?.flags || {};
 
     return (
@@ -42,6 +40,7 @@ export const StringInput: NodeEntity<JsonSchemaString, StringInputProps> = ({
                 disabled={disabled || schema.readOnly}
                 hasClear
                 size={settings?.size}
+                qa={qa}
                 {...props}
                 value={input.value ?? ''}
                 onFocus={input.onFocus}
@@ -49,7 +48,6 @@ export const StringInput: NodeEntity<JsonSchemaString, StringInputProps> = ({
                 onUpdate={input.onChange}
                 errorMessage={undefined}
                 validationState={getValidationState(meta)}
-                qa={qaBase}
                 type="text"
             />
         </EntityContainer>

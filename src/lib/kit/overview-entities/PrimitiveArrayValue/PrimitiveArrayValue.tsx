@@ -1,10 +1,10 @@
 import React from 'react';
 
 import type {JsonSchemaArray, NodeEntity} from '../../../core';
+import {getQaBase} from '../../../core';
 import {EmptyEntityValue, EntityContainer, LongValue, type LongValueProps} from '../../components';
-import {getQaBase} from '../../utils/qa';
 
-export interface PrimitiveArrayValueProps extends Omit<LongValueProps, 'qa' | 'value'> {
+export interface PrimitiveArrayValueProps extends Omit<LongValueProps, 'value'> {
     direction?: 'column' | 'row';
     enumDescriptions?: Record<string, string>;
 }
@@ -13,9 +13,9 @@ export const PrimitiveArrayValue: NodeEntity<JsonSchemaArray, PrimitiveArrayValu
     input,
     schema,
     props,
+    qa = input.name,
     settings,
 }) => {
-    const qaBase = getQaBase(input.name, schema);
     const {direction = 'row', enumDescriptions, ...restProps} = props;
 
     const values = React.useMemo(() => {
@@ -40,13 +40,13 @@ export const PrimitiveArrayValue: NodeEntity<JsonSchemaArray, PrimitiveArrayValu
                 {values.map((item, index) => (
                     <LongValue
                         variant={settings?.textVariant}
-                        {...restProps}
-                        key={`${item}-${index}`}
-                        value={item}
                         qa={getQaBase(
                             `${input.name}[${index}]`,
                             Array.isArray(schema.items) ? schema.items[index] : schema.items,
                         )}
+                        {...restProps}
+                        key={`${item}-${index}`}
+                        value={item}
                     />
                 ))}
             </EntityContainer>
@@ -57,9 +57,9 @@ export const PrimitiveArrayValue: NodeEntity<JsonSchemaArray, PrimitiveArrayValu
         <EntityContainer width="fit" fill="populated">
             <LongValue
                 variant={settings?.textVariant}
+                qa={qa}
                 {...restProps}
                 value={values.join(', ')}
-                qa={qaBase}
             />
         </EntityContainer>
     );

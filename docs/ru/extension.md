@@ -6,7 +6,7 @@
 
 ## Своя сущность
 
-Компонент типа `NodeEntity` получает `input`, `meta`, схему, режим, `props` и (для `independent`) `Layout`. Значение меняется через `input.onChange`, состояние валидации — через `getValidationState(meta)`.
+Компонент типа `NodeEntity` получает `input`, `meta`, схему, режим, `props`, `qa` (готовая основа для `data-qa`, см. [QA-атрибуты](./schema.md#qa-атрибуты)) и (для `independent`) `Layout`. Значение меняется через `input.onChange`, состояние валидации — через `getValidationState(meta)`.
 
 ```tsx
 import {TextInput} from '@gravity-ui/uikit';
@@ -16,8 +16,9 @@ import {
   type JsonSchemaString,
 } from '@gravity-ui/dynamic-forms';
 
-export const SlugInput: NodeEntity<JsonSchemaString> = ({input, meta, schema}) => (
+export const SlugInput: NodeEntity<JsonSchemaString> = ({input, meta, qa, schema}) => (
   <TextInput
+    qa={qa}
     value={input.value ?? ''}
     onUpdate={(next) => input.onChange(next.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}
     onBlur={() => input.onBlur()}

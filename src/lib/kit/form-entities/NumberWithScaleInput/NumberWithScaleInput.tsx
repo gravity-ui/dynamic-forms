@@ -6,7 +6,6 @@ import isNumber from 'lodash/isNumber';
 import type {JsonSchemaNumber, NodeEntity} from '../../../core';
 import {EntityContainer} from '../../components';
 import {block, getBooleanValidationState, getValidationState} from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 import './NumberWithScaleInput.scss';
 
@@ -23,7 +22,6 @@ export interface NumberWithScaleInputProps
         | 'onUpdate'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {
     defaultType?: string;
     scale?: Record<string, {title: string; factor: number}>;
@@ -34,11 +32,11 @@ export const NumberWithScaleInput: NodeEntity<JsonSchemaNumber, NumberWithScaleI
     input,
     meta,
     props,
+    qa = input.name,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value: inputValue} = input;
-    const qaBase = getQaBase(name, schema);
+    const {onBlur, onChange, onFocus, value: inputValue} = input;
     const {defaultType, viewType, scale, max, min, step, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -121,13 +119,13 @@ export const NumberWithScaleInput: NodeEntity<JsonSchemaNumber, NumberWithScaleI
                     allowDecimal
                     hasClear
                     size={settings?.size}
+                    qa={qa}
                     {...restEntityProps}
                     {...preparedInputProps}
                     onBlur={onBlur}
                     onFocus={onFocus}
                     errorMessage={undefined}
                     validationState={getValidationState(meta)}
-                    qa={qaBase}
                 />
             </div>
             {scaleOptions.length ? (

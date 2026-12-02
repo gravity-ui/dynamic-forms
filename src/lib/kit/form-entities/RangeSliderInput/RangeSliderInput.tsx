@@ -5,7 +5,6 @@ import {Slider, type SliderProps} from '@gravity-ui/uikit';
 import type {JsonSchemaObject, NodeEntity} from '../../../core';
 import {EntityContainer} from '../../components';
 import {getValidationState} from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 export interface RangeSliderInputProps
     extends Omit<
@@ -18,7 +17,6 @@ export interface RangeSliderInputProps
         | 'onUpdate'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {
     propertyKeys?: [string, string];
 }
@@ -27,11 +25,11 @@ export const RangeSliderInput: NodeEntity<JsonSchemaObject, RangeSliderInputProp
     input,
     meta,
     props,
+    qa = input.name,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value: inputValue} = input;
-    const qaBase = getQaBase(name, schema);
+    const {onBlur, onChange, onFocus, value: inputValue} = input;
     const {propertyKeys, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -76,6 +74,7 @@ export const RangeSliderInput: NodeEntity<JsonSchemaObject, RangeSliderInputProp
                 disabled={disabled || schema.readOnly}
                 tooltipDisplay="on"
                 size={settings?.size}
+                qa={qa}
                 {...restEntityProps}
                 defaultValue={defaultValue}
                 value={value}
@@ -84,7 +83,6 @@ export const RangeSliderInput: NodeEntity<JsonSchemaObject, RangeSliderInputProp
                 onUpdate={onUpdate}
                 errorMessage={undefined}
                 validationState={getValidationState(meta)}
-                qa={qaBase}
             />
         </EntityContainer>
     );

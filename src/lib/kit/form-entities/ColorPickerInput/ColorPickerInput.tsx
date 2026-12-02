@@ -5,7 +5,6 @@ import {ColorPicker, type ColorPickerProps} from '@gravity-ui/uikit';
 import type {JsonSchemaString, NodeEntity} from '../../../core';
 import {EntityContainer} from '../../components';
 import {block, getBooleanValidationState} from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 import './ColorPickerInput.scss';
 
@@ -16,12 +15,12 @@ export interface ColorPickerInputProps extends Omit<ColorPickerProps, 'value' | 
 export const ColorPickerInput: NodeEntity<JsonSchemaString, ColorPickerInputProps> = ({
     input,
     props,
+    qa = input.name,
     meta,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value} = input;
-    const qaBase = getQaBase(name, schema);
+    const {onBlur, onChange, onFocus, value} = input;
     const {onOpenChange: onOpenChangeProps, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -43,11 +42,11 @@ export const ColorPickerInput: NodeEntity<JsonSchemaString, ColorPickerInputProp
             <ColorPicker
                 disabled={disabled || schema.readOnly}
                 size={settings?.size}
+                data-qa={qa}
                 {...restEntityProps}
                 value={value ?? ''}
                 onUpdate={onChange}
                 onOpenChange={onOpenChange}
-                data-qa={qaBase}
             />
         </EntityContainer>
     );

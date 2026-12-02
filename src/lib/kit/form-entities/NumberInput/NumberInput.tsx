@@ -8,7 +8,6 @@ import {
 import {type JsonSchemaNumber, type NodeEntity} from '../../../core';
 import {EntityContainer} from '../../components';
 import {block, getBooleanValidationState, getValidationState} from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 import './NumberInput.scss';
 
@@ -25,18 +24,17 @@ export interface NumberInputProps
         | 'onUpdate'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {}
 
 export const NumberInput: NodeEntity<JsonSchemaNumber, NumberInputProps> = ({
     input,
     meta,
     props,
+    qa = input.name,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value} = input;
-    const qaBase = getQaBase(name, schema);
+    const {onBlur, onChange, onFocus, value} = input;
     const {disabled} = schema.nodeParameters?.flags || {};
 
     return (
@@ -50,6 +48,7 @@ export const NumberInput: NodeEntity<JsonSchemaNumber, NumberInputProps> = ({
                 allowDecimal
                 hasClear
                 size={settings?.size}
+                qa={qa}
                 {...props}
                 value={value === undefined ? null : value}
                 defaultValue={schema.default}
@@ -58,7 +57,6 @@ export const NumberInput: NodeEntity<JsonSchemaNumber, NumberInputProps> = ({
                 onUpdate={onChange}
                 errorMessage={undefined}
                 validationState={getValidationState(meta)}
-                qa={qaBase}
             />
         </EntityContainer>
     );

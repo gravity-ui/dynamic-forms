@@ -5,27 +5,23 @@ import {Checkbox, type CheckboxProps} from '@gravity-ui/uikit';
 import type {JsonSchemaBoolean, NodeEntity} from '../../../core';
 import {EntityContainer} from '../../components';
 import {block, getBooleanValidationState} from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 import './CheckboxInput.scss';
 
 const b = block('checkbox-input');
 
 export interface CheckboxInputProps
-    extends Omit<
-        CheckboxProps,
-        'checked' | 'onFocus' | 'onBlur' | 'onChange' | 'onUpdate' | 'qa'
-    > {}
+    extends Omit<CheckboxProps, 'checked' | 'onFocus' | 'onBlur' | 'onChange' | 'onUpdate'> {}
 
 export const CheckboxInput: NodeEntity<JsonSchemaBoolean, CheckboxInputProps> = ({
     input,
     props,
+    qa = input.name,
     meta,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value} = input;
-    const qaBase = getQaBase(name, schema);
+    const {onBlur, onChange, onFocus, value} = input;
     const {disabled} = schema.nodeParameters?.flags || {};
 
     const onUpdate = React.useCallback(
@@ -45,12 +41,12 @@ export const CheckboxInput: NodeEntity<JsonSchemaBoolean, CheckboxInputProps> = 
             <Checkbox
                 disabled={disabled || schema.readOnly}
                 size={settings?.size === 'xl' ? 'l' : 'm'}
+                qa={qa}
                 {...props}
                 checked={value ?? false}
                 onFocus={onFocus}
                 onBlur={onBlur}
                 onUpdate={onUpdate}
-                qa={qaBase}
             />
         </EntityContainer>
     );

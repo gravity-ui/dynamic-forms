@@ -10,12 +10,15 @@ import {Form} from 'react-final-form';
 
 import {
     type JsonSchema,
+    type JsonSchemaString,
     JsonSchemaType,
+    type NodeEntity,
     NodeType,
     SchemaRenderer,
     SchemaRendererMode,
 } from '../../core';
 import {config, errorMessages} from '../constants';
+import {StringInput} from '../form-entities';
 
 const str = (qa?: string, layout = 'row'): JsonSchema => ({
     type: JsonSchemaType.String,
@@ -167,5 +170,70 @@ describe('overview mode', () => {
         renderSchema({prim: schema}, {prim: ['q', 'w']}, SchemaRendererMode.Overview);
 
         expect(getQa().map((qa) => qa.split(':')[1])).toEqual(expected);
+    });
+});
+
+describe('qa from the node', () => {
+    test('a kit entity rendered without the qa prop falls back to the input name', () => {
+        const props = {
+            input: {name: 'direct', value: '', onChange: noop, onBlur: noop, onFocus: noop},
+            meta: {},
+            props: {},
+            schema: str('ignored'),
+        } as unknown as React.ComponentProps<typeof StringInput>;
+        render(
+            <ThemeProvider>
+                <StringInput {...props} />
+            </ThemeProvider>,
+        );
+
+        expect(getQa()).toEqual(['SPAN:direct']);
+    });
+
+    test('a custom entity receives the resolved qa as a prop', () => {
+        const Custom: NodeEntity<JsonSchemaString> = ({qa}) => <span data-qa={qa} />;
+        renderSchema(
+            {field: {type: JsonSchemaType.String, nodeParameters: {entity: Custom, qa: 'custom'}}},
+            {},
+        );
+
+        expect(getQa()).toEqual(['SPAN:custom']);
+    });
+
+    test.each([SchemaRendererMode.Form, SchemaRendererMode.Overview])(
+        '%s: entityProps.qa takes priority over the node qa',
+        (mode) => {
+            const schema = str('custom');
+            schema.nodeParameters = {...schema.nodeParameters, entityProps: {qa: 'from-props'}};
+            renderSchema({field: schema}, {field: 'a'}, mode);
+
+            expect(getQa().map((qa) => qa.split(':')[1])).toEqual(['from-props']);
+        },
+    );
+
+    test.each([
+        ['no qa', undefined, undefined, 'obj._____toggler'],
+        ['node qa', 'choice', undefined, 'choice._____toggler'],
+        ['toggler qa', 'choice', 'switch-qa', 'switch-qa'],
+    ])('one_of_nested toggler, %s', (_, qa, togglerQa, expected) => {
+        const obj: JsonSchema = {
+            type: JsonSchemaType.Object,
+            properties: {a: str(), b: str()},
+            nodeParameters: {
+                type: NodeType.Object,
+                entity: 'one_of_nested',
+                qa,
+                entityProps: {
+                    booleanToKey: {true: 'a', false: 'b'},
+                    toggler: {
+                        type: JsonSchemaType.Boolean,
+                        nodeParameters: {type: NodeType.Boolean, entity: 'switch', qa: togglerQa},
+                    },
+                },
+            },
+        };
+        renderSchema({obj}, {});
+
+        expect(getQa().map((v) => v.split(':')[1])).toContain(expected);
     });
 });

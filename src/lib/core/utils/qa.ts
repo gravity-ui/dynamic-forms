@@ -1,7 +1,5 @@
 import isString from 'lodash/isString';
 
-import {getArrayItemIndex, isArrayItem} from './common';
-
 /** Minimal schema shape the helper reads; any `JsonSchema` variant is assignable to it. */
 export type QaSchemaLike = {nodeParameters?: {qa?: string}};
 
@@ -13,5 +11,7 @@ export const getQaBase = (name: string, schema: QaSchemaLike | undefined): strin
         return name;
     }
 
-    return isArrayItem(name) ? `${qa}-${getArrayItemIndex(name)}` : qa;
+    const itemIndex = /\[(\d+)\]$/.exec(name)?.[1];
+
+    return itemIndex === undefined ? qa : `${qa}-${itemIndex}`;
 };

@@ -10,7 +10,7 @@ import {JsonSchemaType, SchemaRendererEventType, SchemaRendererMode} from '../co
 import type {JsonSchema} from '../types';
 import {SCHEMA_RENDERER_SERVICE_FIELD} from '../useSchemaRenderer';
 import {useSchemaRendererState} from '../useSchemaRendererState';
-import {getParentName, getServiceFieldName, getStrictModeChecker} from '../utils';
+import {getParentName, getQaBase, getServiceFieldName, getStrictModeChecker} from '../utils';
 
 import {SchemaRendererNodeContext, createSchemaRendererNodeContextRuler} from './context';
 import type {SchemaRendererNodeState} from './types';
@@ -243,6 +243,8 @@ const SchemaRendererNodeComponent: React.FC<SchemaRendererNodeProps> = ({
 
     const parentValueEmpty = parentValueEmptyRef.current;
 
+    const qa = getQaBase(name, schema);
+
     const nodeContext = React.useMemo(
         () => ({
             headName,
@@ -251,11 +253,12 @@ const SchemaRendererNodeComponent: React.FC<SchemaRendererNodeProps> = ({
             mode: mode ?? SchemaRendererMode.Form,
             name,
             parentValueEmpty,
+            qa,
             schema,
             schemaPath,
             settings,
         }),
-        [headName, input, meta, mode, name, parentValueEmpty, schema, schemaPath, settings],
+        [headName, input, meta, mode, name, parentValueEmpty, qa, schema, schemaPath, settings],
     );
 
     const [nodeContextRuler] = React.useState(() =>
@@ -334,6 +337,7 @@ const SchemaRendererNodeComponent: React.FC<SchemaRendererNodeProps> = ({
                     meta={meta}
                     mode={mode}
                     props={entityProps}
+                    qa={qa}
                     schema={schema}
                     schemaPath={schemaPath}
                     settings={settings}

@@ -12,7 +12,6 @@ import {
     isArrayItem,
     isTupleItem,
 } from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 const b = block('array-remove-button');
 
@@ -28,13 +27,19 @@ export const ArrayRemoveButton: React.FC<ArrayRemoveButtonProps> = ({
     qa,
     onClick,
 }) => {
-    const {mode, name: contextName, headName, schema, settings} = useSchemaRendererNodeContext();
+    const {
+        mode,
+        name: contextName,
+        headName,
+        qa: contextQa,
+        settings,
+    } = useSchemaRendererNodeContext();
 
     const form = useForm();
     const originalDestroyFlagRef = React.useRef<boolean>(null);
 
     const name = nameProps ?? contextName;
-    const qaBase = qa ?? (nameProps === undefined ? getQaBase(name, schema) : name);
+    const qaBase = qa ?? (nameProps === undefined ? contextQa ?? contextName : nameProps);
 
     const arrayItem = isArrayItem(name);
     const tupleItem = isTupleItem(name, headName, form);

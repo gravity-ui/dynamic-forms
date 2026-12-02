@@ -6,7 +6,7 @@ How to add your own entities, layouts, validators, supply external errors, patch
 
 ## Custom entity
 
-A component of type `NodeEntity` receives `input`, `meta`, the schema, the mode, `props` and (for `independent`) `Layout`. The value is changed via `input.onChange`, the validation state via `getValidationState(meta)`.
+A component of type `NodeEntity` receives `input`, `meta`, the schema, the mode, `props`, `qa` (the resolved `data-qa` base, see [QA attributes](./schema.md#qa-attributes)) and (for `independent`) `Layout`. The value is changed via `input.onChange`, the validation state via `getValidationState(meta)`.
 
 ```tsx
 import {TextInput} from '@gravity-ui/uikit';
@@ -16,8 +16,9 @@ import {
   type JsonSchemaString,
 } from '@gravity-ui/dynamic-forms';
 
-export const SlugInput: NodeEntity<JsonSchemaString> = ({input, meta, schema}) => (
+export const SlugInput: NodeEntity<JsonSchemaString> = ({input, meta, qa, schema}) => (
   <TextInput
+    qa={qa}
     value={input.value ?? ''}
     onUpdate={(next) => input.onChange(next.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}
     onBlur={() => input.onBlur()}

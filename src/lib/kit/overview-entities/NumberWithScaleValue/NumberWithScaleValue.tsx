@@ -6,19 +6,17 @@ import isNumber from 'lodash/isNumber';
 
 import type {JsonSchemaNumber, NodeEntity} from '../../../core';
 import {EmptyEntityValue, EntityContainer, LongValue, type LongValueProps} from '../../components';
-import {getQaBase} from '../../utils/qa';
 
-export interface NumberWithScaleValueProps extends Omit<LongValueProps, 'qa' | 'value'> {
+export interface NumberWithScaleValueProps extends Omit<LongValueProps, 'value'> {
     scale?: Record<string, {title: string; factor: number}>;
     viewType?: string;
 }
 export const NumberWithScaleValue: NodeEntity<JsonSchemaNumber, NumberWithScaleValueProps> = ({
     input,
-    schema,
     props,
+    qa = input.name,
     settings,
 }) => {
-    const qaBase = getQaBase(input.name, schema);
     const {scale, viewType, ...restProps} = props;
 
     const level = React.useMemo(() => {
@@ -49,9 +47,9 @@ export const NumberWithScaleValue: NodeEntity<JsonSchemaNumber, NumberWithScaleV
         <EntityContainer width="fit" fill="populated" direction="row" gap="spacing-half">
             <LongValue
                 variant={settings?.textVariant}
+                qa={qa}
                 {...restProps}
                 value={input.value / (level?.factor || 1)}
-                qa={qaBase}
             />
             {level?.title ? (
                 <Text variant={settings?.textVariant} color="secondary">

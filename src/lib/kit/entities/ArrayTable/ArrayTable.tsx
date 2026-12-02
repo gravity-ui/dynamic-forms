@@ -10,6 +10,7 @@ import {
     SchemaRendererMode,
     SchemaRendererNode,
 } from '../../../core';
+import {getQaBase} from '../../../core';
 import {
     ArrayRemoveButton,
     EmptyEntityValue,
@@ -18,7 +19,6 @@ import {
     LayoutContainer,
 } from '../../components';
 import {block} from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 import './ArrayTable.scss';
 
@@ -34,12 +34,12 @@ export const ArrayTable: NodeEntity<JsonSchemaArray, ArrayTableProps> = ({
     input,
     mode,
     props,
+    qa = input.name,
     schema,
     schemaPath,
     settings,
 }) => {
     const {name, onBlur, onChange, onFocus, value} = input;
-    const qaBase = getQaBase(name, schema);
     const {disabled} = schema.nodeParameters?.flags || {};
 
     const overviewFlag = mode === SchemaRendererMode.Overview;
@@ -62,7 +62,7 @@ export const ArrayTable: NodeEntity<JsonSchemaArray, ArrayTableProps> = ({
                 className={b('add-button')}
                 onClick={onClick}
                 disabled={disabled || schema.readOnly}
-                qa={`${qaBase}-add-button`}
+                qa={`${qa}-add-button`}
                 size={settings?.size}
             >
                 <Icon data={Plus} size={14} />
@@ -76,7 +76,7 @@ export const ArrayTable: NodeEntity<JsonSchemaArray, ArrayTableProps> = ({
         onChange,
         onFocus,
         overviewFlag,
-        qaBase,
+        qa,
         schema.items,
         schema.readOnly,
         settings?.size,

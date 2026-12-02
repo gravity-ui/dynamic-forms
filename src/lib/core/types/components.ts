@@ -39,6 +39,8 @@ export interface NodeEntityProps<
     layoutProps?: Partial<LayoutProps>;
     mode: SchemaRendererMode;
     props: Partial<Props>;
+    /** Base for the entity's `data-qa` values (getQaBase); always set by SchemaRendererNode */
+    qa?: string;
     schema: Schema;
     schemaPath: string;
     settings?: SchemaRendererSettings;

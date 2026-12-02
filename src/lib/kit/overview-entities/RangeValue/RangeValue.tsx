@@ -6,20 +6,18 @@ import isNumber from 'lodash/isNumber';
 import type {JsonSchemaObject, NodeEntity} from '../../../core';
 import {EmptyEntityValue, EntityContainer, LongValue, type LongValueProps} from '../../components';
 import {DASH} from '../../constants';
-import {getQaBase} from '../../utils/qa';
 
-export interface RangeValueProps extends Omit<LongValueProps, 'qa' | 'value'> {
+export interface RangeValueProps extends Omit<LongValueProps, 'value'> {
     propertyKeys?: [string, string];
     separator?: string;
 }
 
 export const RangeValue: NodeEntity<JsonSchemaObject, RangeValueProps> = ({
     input,
-    schema,
     props,
+    qa = input.name,
     settings,
 }) => {
-    const qaBase = getQaBase(input.name, schema);
     const {propertyKeys, separator = DASH, ...restProps} = props;
     const [fromKey, toKey] = propertyKeys || ['from', 'to'];
 
@@ -40,18 +38,18 @@ export const RangeValue: NodeEntity<JsonSchemaObject, RangeValueProps> = ({
         >
             <LongValue
                 variant={settings?.textVariant}
+                qa={`${qa}.${fromKey}`}
                 {...restProps}
                 value={from}
-                qa={`${qaBase}.${fromKey}`}
             />
             <Text variant={settings?.textVariant} color="secondary">
                 {separator}
             </Text>
             <LongValue
                 variant={settings?.textVariant}
+                qa={`${qa}.${toKey}`}
                 {...restProps}
                 value={to}
-                qa={`${qaBase}.${toKey}`}
             />
         </EntityContainer>
     );

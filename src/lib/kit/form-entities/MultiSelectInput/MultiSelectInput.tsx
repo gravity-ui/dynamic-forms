@@ -14,7 +14,6 @@ import type {JsonSchemaArray, NodeEntity} from '../../../core';
 import {EntityContainer} from '../../components';
 import {DASH} from '../../constants';
 import {getValidationState} from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 export interface MultiSelectInputProps
     extends Omit<
@@ -27,7 +26,6 @@ export interface MultiSelectInputProps
         | 'multiple'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {
     enumDescriptions?: Record<string, string>;
     optionsMeta?: Record<string, string>;
@@ -37,11 +35,11 @@ export const MultiSelectInput: NodeEntity<JsonSchemaArray, MultiSelectInputProps
     input,
     meta,
     props,
+    qa = input.name,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value: inputValue} = input;
-    const qaBase = getQaBase(name, schema);
+    const {onBlur, onChange, onFocus, value: inputValue} = input;
     const {enumDescriptions, optionsMeta, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -132,6 +130,7 @@ export const MultiSelectInput: NodeEntity<JsonSchemaArray, MultiSelectInputProps
                 placeholder={`${schema.examples?.[0]?.[0] || DASH}`}
                 disabled={disabled || schema.readOnly}
                 size={settings?.size}
+                qa={qa}
                 {...restEntityProps}
                 value={value}
                 onFocus={onFocus as SelectProps['onFocus']}
@@ -140,7 +139,6 @@ export const MultiSelectInput: NodeEntity<JsonSchemaArray, MultiSelectInputProps
                 errorMessage={undefined}
                 validationState={getValidationState(meta)}
                 multiple
-                qa={qaBase}
             />
         </EntityContainer>
     );

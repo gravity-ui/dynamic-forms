@@ -5,14 +5,13 @@ import {RadioGroup, type RadioGroupOption, type RadioGroupProps} from '@gravity-
 import type {JsonSchemaString, NodeEntity} from '../../../core';
 import {EntityContainer} from '../../components';
 import {block, getBooleanValidationState} from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 import './RadioGroupInput.scss';
 
 const b = block('radio-group-input');
 
 export interface RadioGroupInputProps
-    extends Omit<RadioGroupProps, 'value' | 'onFocus' | 'onBlur' | 'onChange' | 'onUpdate' | 'qa'> {
+    extends Omit<RadioGroupProps, 'value' | 'onFocus' | 'onBlur' | 'onChange' | 'onUpdate'> {
     enumDescriptions?: Record<string, string>;
     optionsDisabled?: Record<string, boolean>;
 }
@@ -21,11 +20,11 @@ export const RadioGroupInput: NodeEntity<JsonSchemaString, RadioGroupInputProps>
     input,
     meta,
     props,
+    qa = input.name,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value} = input;
-    const qaBase = getQaBase(name, schema);
+    const {onBlur, onChange, onFocus, value} = input;
     const {enumDescriptions, optionsDisabled, direction = 'horizontal', ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -49,13 +48,13 @@ export const RadioGroupInput: NodeEntity<JsonSchemaString, RadioGroupInputProps>
                 options={options}
                 disabled={disabled || schema.readOnly}
                 size={settings?.size === 'xl' ? 'l' : 'm'}
+                qa={qa}
                 {...restEntityProps}
                 value={value}
                 onFocus={onFocus}
                 onBlur={onBlur}
                 onUpdate={onChange}
                 direction={direction}
-                qa={qaBase}
             />
         </EntityContainer>
     );

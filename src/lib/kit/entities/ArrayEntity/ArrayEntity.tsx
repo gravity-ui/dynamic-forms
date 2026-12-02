@@ -11,7 +11,6 @@ import {
 } from '../../../core';
 import {EmptyEntityValue, EntityContainer} from '../../components';
 import {block} from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 import './ArrayEntity.scss';
 
@@ -26,12 +25,12 @@ export const ArrayEntity: NodeEntity<JsonSchemaArray, ArrayEntityProps> = ({
     input,
     mode,
     props,
+    qa = input.name,
     schema,
     schemaPath,
     settings,
 }) => {
     const {name, onBlur, onChange, onFocus, value} = input;
-    const qaBase = getQaBase(name, schema);
     const {disabled} = schema.nodeParameters?.flags || {};
 
     const overviewFlag = mode === SchemaRendererMode.Overview;
@@ -54,7 +53,7 @@ export const ArrayEntity: NodeEntity<JsonSchemaArray, ArrayEntityProps> = ({
                 className={b('add-button')}
                 onClick={onClick}
                 disabled={disabled || schema.readOnly}
-                qa={`${qaBase}-add-button`}
+                qa={`${qa}-add-button`}
                 size={settings?.size}
             >
                 <Icon data={Plus} size={14} />
@@ -68,7 +67,7 @@ export const ArrayEntity: NodeEntity<JsonSchemaArray, ArrayEntityProps> = ({
         onChange,
         onFocus,
         overviewFlag,
-        qaBase,
+        qa,
         schema.items,
         schema.readOnly,
         settings?.size,

@@ -1,4 +1,5 @@
-import {type JsonSchema, JsonSchemaType, NodeType} from '../../../core';
+import {JsonSchemaType, NodeType} from '../../constants';
+import type {JsonSchema} from '../../types';
 import {getQaBase} from '../qa';
 
 const makeSchema = (qa?: string): JsonSchema => ({

@@ -14,7 +14,6 @@ import type {JsonSchemaString, NodeEntity} from '../../../core';
 import {EntityContainer} from '../../components';
 import {DASH} from '../../constants';
 import {getValidationState} from '../../utils';
-import {getQaBase} from '../../utils/qa';
 
 export interface SelectInputProps
     extends Omit<
@@ -28,7 +27,6 @@ export interface SelectInputProps
         | 'multiple'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {
     enumDescriptions?: Record<string, string>;
     optionsMeta?: Record<string, string>;
@@ -38,11 +36,11 @@ export const SelectInput: NodeEntity<JsonSchemaString, SelectInputProps> = ({
     input,
     meta,
     props,
+    qa = input.name,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value: inputValue} = input;
-    const qaBase = getQaBase(name, schema);
+    const {onBlur, onChange, onFocus, value: inputValue} = input;
     const {enumDescriptions, optionsMeta, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -130,6 +128,7 @@ export const SelectInput: NodeEntity<JsonSchemaString, SelectInputProps> = ({
                 placeholder={schema.examples?.[0] || DASH}
                 disabled={disabled || schema.readOnly}
                 size={settings?.size}
+                qa={qa}
                 {...restEntityProps}
                 value={value}
                 onFocus={onFocus as SelectProps['onFocus']}
@@ -137,7 +136,6 @@ export const SelectInput: NodeEntity<JsonSchemaString, SelectInputProps> = ({
                 onUpdate={onUpdate}
                 errorMessage={undefined}
                 validationState={getValidationState(meta)}
-                qa={qaBase}
             />
         </EntityContainer>
     );
