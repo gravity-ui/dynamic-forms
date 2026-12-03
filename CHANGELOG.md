@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.2.0](https://github.com/gravity-ui/dynamic-forms/compare/v6.1.0...v6.2.0) (2026-12-03)
+
+
+### Features
+
+* support custom data-qa via viewSpec.qa and nodeParameters.qa ([#479](https://github.com/gravity-ui/dynamic-forms/issues/479)) ([dcfd741](https://github.com/gravity-ui/dynamic-forms/commit/dcfd7410ac3ed11eec0f259676ea35bbc3a971e1))
+
 ## [6.1.0](https://github.com/gravity-ui/dynamic-forms/compare/v6.0.0...v6.1.0) (2026-11-17)
 
 
