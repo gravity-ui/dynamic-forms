@@ -35,7 +35,7 @@ export const StructureBuilder: NodeEntity<JsonSchemaObject, StructureBuilderProp
         meta,
         mode,
         props: entityProps,
-        qa = input.name,
+        qa,
         schema,
         schemaPath,
         settings,
@@ -95,6 +95,7 @@ export const StructureBuilder: NodeEntity<JsonSchemaObject, StructureBuilderProp
                             meta={fakeMeta}
                             mode={mode}
                             props={kit.layoutProps || {}}
+                            qa={qa}
                             schema={item.schema}
                             schemaPath={schemaPath}
                             settings={settings}
@@ -144,6 +145,7 @@ export const StructureBuilder: NodeEntity<JsonSchemaObject, StructureBuilderProp
                 meta={meta}
                 mode={mode}
                 props={layoutProps || {}}
+                qa={qa}
                 schema={schema}
                 schemaPath={schemaPath}
                 settings={settings}

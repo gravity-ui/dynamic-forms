@@ -10,7 +10,7 @@ export interface NumberValueProps extends Omit<LongValueProps, 'value'> {}
 export const NumberValue: NodeEntity<JsonSchemaNumber, NumberValueProps> = ({
     input,
     props,
-    qa = input.name,
+    qa,
     settings,
 }) => {
     if (!isNumber(input.value)) {

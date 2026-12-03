@@ -13,7 +13,7 @@ export interface ColorPickerValueProps extends Omit<LongValueProps, 'value'> {}
 export const ColorPickerValue: NodeEntity<JsonSchemaString, ColorPickerValueProps> = ({
     input,
     props,
-    qa = input.name,
+    qa,
     settings,
 }) => {
     if (!input.value) {

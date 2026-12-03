@@ -31,7 +31,7 @@ export interface StringNumberWithScaleInputProps
 export const StringNumberWithScaleInput: NodeEntity<
     JsonSchemaString,
     StringNumberWithScaleInputProps
-> = ({input, meta, props, qa = input.name, schema, settings}) => {
+> = ({input, meta, props, qa, schema, settings}) => {
     const {onBlur, onChange, onFocus, value: inputValue} = input;
     const {defaultType, viewType, scale, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};

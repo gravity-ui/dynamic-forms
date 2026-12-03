@@ -19,7 +19,7 @@ export interface CheckboxGroupInputProps {
 export const CheckboxGroupInput: NodeEntity<JsonSchemaArray, CheckboxGroupInputProps> = ({
     input,
     props,
-    qa = input.name,
+    qa,
     meta,
     schema,
     settings,

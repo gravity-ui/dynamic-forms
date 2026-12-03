@@ -25,7 +25,7 @@ export const ArrayEntity: NodeEntity<JsonSchemaArray, ArrayEntityProps> = ({
     input,
     mode,
     props,
-    qa = input.name,
+    qa,
     schema,
     schemaPath,
     settings,

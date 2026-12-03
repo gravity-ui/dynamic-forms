@@ -59,7 +59,7 @@ For the overview add a pair in `overviewEntities`, otherwise in `overview` mode 
 
 ## Custom layout
 
-A layout of type `NodeLayout` receives `children` — the already rendered entity. The heading, description and error are taken from the node context. A custom layout must render `EntityError` itself, otherwise the error text will not show.
+A layout of type `NodeLayout` receives `children` — the already rendered entity — and the same `qa` as the entity. The heading, description and error are taken from the node context. A custom layout must render `EntityError` itself, otherwise the error text will not show.
 
 ```tsx
 import {Flex} from '@gravity-ui/uikit';

@@ -352,6 +352,7 @@ const SchemaRendererNodeComponent: React.FC<SchemaRendererNodeProps> = ({
                         meta={meta}
                         mode={mode}
                         props={layoutProps}
+                        qa={qa}
                         schema={schema}
                         schemaPath={schemaPath}
                         settings={settings}

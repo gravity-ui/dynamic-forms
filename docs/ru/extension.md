@@ -59,7 +59,7 @@ export const defineNodeParameters = createNodeParametersDefiner(appConfig);
 
 ## Свой лейаут
 
-Лейаут типа `NodeLayout` получает `children` — уже нарисованную сущность. Заголовок, описание и ошибку берут из контекста узла. Свой лейаут обязан сам отрисовать `EntityError`, иначе текста ошибки не будет.
+Лейаут типа `NodeLayout` получает `children` — уже нарисованную сущность — и тот же `qa`, что и сущность. Заголовок, описание и ошибку берут из контекста узла. Свой лейаут обязан сам отрисовать `EntityError`, иначе текста ошибки не будет.
 
 ```tsx
 import {Flex} from '@gravity-ui/uikit';

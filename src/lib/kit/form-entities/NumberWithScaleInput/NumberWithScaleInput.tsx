@@ -32,7 +32,7 @@ export const NumberWithScaleInput: NodeEntity<JsonSchemaNumber, NumberWithScaleI
     input,
     meta,
     props,
-    qa = input.name,
+    qa,
     schema,
     settings,
 }) => {

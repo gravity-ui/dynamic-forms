@@ -17,7 +17,7 @@ const b = block('array-remove-button');
 
 export interface ArrayRemoveButtonProps {
     name?: string;
-    /** Base for the button's `data-qa`; defaults to the item's QA base */
+    /** Base for the button's `data-qa`; defaults to the node's QA base */
     qa?: string;
     onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
@@ -39,7 +39,7 @@ export const ArrayRemoveButton: React.FC<ArrayRemoveButtonProps> = ({
     const originalDestroyFlagRef = React.useRef<boolean>(null);
 
     const name = nameProps ?? contextName;
-    const qaBase = qa ?? (nameProps === undefined ? contextQa ?? contextName : nameProps);
+    const qaBase = qa ?? contextQa;
 
     const arrayItem = isArrayItem(name);
     const tupleItem = isTupleItem(name, headName, form);

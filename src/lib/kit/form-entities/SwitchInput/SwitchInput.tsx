@@ -17,7 +17,7 @@ export const SwitchInput: NodeEntity<JsonSchemaBoolean, SwitchInputProps> = ({
     input,
     meta,
     props,
-    qa = input.name,
+    qa,
     schema,
     settings,
 }) => {

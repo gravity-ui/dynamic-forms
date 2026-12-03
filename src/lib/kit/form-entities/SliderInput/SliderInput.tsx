@@ -22,7 +22,7 @@ export const SliderInput: NodeEntity<JsonSchemaNumber, SliderInputProps> = ({
     input,
     meta,
     props,
-    qa = input.name,
+    qa,
     schema,
     settings,
 }) => {

@@ -13,7 +13,7 @@ export const PrimitiveArrayValue: NodeEntity<JsonSchemaArray, PrimitiveArrayValu
     input,
     schema,
     props,
-    qa = input.name,
+    qa,
     settings,
 }) => {
     const {direction = 'row', enumDescriptions, ...restProps} = props;

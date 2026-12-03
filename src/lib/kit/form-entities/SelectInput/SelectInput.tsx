@@ -36,7 +36,7 @@ export const SelectInput: NodeEntity<JsonSchemaString, SelectInputProps> = ({
     input,
     meta,
     props,
-    qa = input.name,
+    qa,
     schema,
     settings,
 }) => {

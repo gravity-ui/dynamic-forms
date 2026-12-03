@@ -30,7 +30,7 @@ export const Monaco: NodeEntity<JsonSchemaString, MonacoProps> = ({
     meta,
     mode,
     props,
-    qa = input.name,
+    qa,
     schema,
 }) => {
     const {name, onBlur, onChange, onFocus, value} = input;

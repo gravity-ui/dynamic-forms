@@ -15,7 +15,7 @@ export interface ColorPickerInputProps extends Omit<ColorPickerProps, 'value' | 
 export const ColorPickerInput: NodeEntity<JsonSchemaString, ColorPickerInputProps> = ({
     input,
     props,
-    qa = input.name,
+    qa,
     meta,
     schema,
     settings,

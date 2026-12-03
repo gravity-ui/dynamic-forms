@@ -14,7 +14,7 @@ export interface NumberWithScaleValueProps extends Omit<LongValueProps, 'value'>
 export const NumberWithScaleValue: NodeEntity<JsonSchemaNumber, NumberWithScaleValueProps> = ({
     input,
     props,
-    qa = input.name,
+    qa,
     settings,
 }) => {
     const {scale, viewType, ...restProps} = props;

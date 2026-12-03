@@ -16,7 +16,7 @@ export interface CheckboxInputProps
 export const CheckboxInput: NodeEntity<JsonSchemaBoolean, CheckboxInputProps> = ({
     input,
     props,
-    qa = input.name,
+    qa,
     meta,
     schema,
     settings,

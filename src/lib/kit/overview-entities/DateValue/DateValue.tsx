@@ -17,7 +17,7 @@ export interface DateValueProps extends Omit<LongValueProps, 'value'> {
 export const DateValue: NodeEntity<JsonSchemaAny, DateValueProps> = ({
     input,
     props,
-    qa = input.name,
+    qa,
     settings,
 }) => {
     const {

@@ -20,7 +20,7 @@ export interface BooleanValueProps extends Omit<LongValueProps, 'value'> {
 export const BooleanValue: NodeEntity<JsonSchemaBoolean, BooleanValueProps> = ({
     input,
     props,
-    qa = input.name,
+    qa,
     settings,
 }) => {
     const {valueDescriptions, viewColor, ...entityRestProps} = props;

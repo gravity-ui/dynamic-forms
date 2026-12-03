@@ -30,7 +30,7 @@ export const DateInput: NodeEntity<JsonSchemaAny, DateInputProps> = ({
     input,
     meta,
     props,
-    qa = input.name,
+    qa,
     schema,
     settings,
 }) => {

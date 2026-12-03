@@ -13,12 +13,12 @@ import {
     type JsonSchemaString,
     JsonSchemaType,
     type NodeEntity,
+    type NodeLayout,
     NodeType,
     SchemaRenderer,
     SchemaRendererMode,
 } from '../../core';
 import {config, errorMessages} from '../constants';
-import {StringInput} from '../form-entities';
 
 const str = (qa?: string, layout = 'row'): JsonSchema => ({
     type: JsonSchemaType.String,
@@ -174,30 +174,22 @@ describe('overview mode', () => {
 });
 
 describe('qa from the node', () => {
-    test('a kit entity rendered without the qa prop falls back to the input name', () => {
-        const props = {
-            input: {name: 'direct', value: '', onChange: noop, onBlur: noop, onFocus: noop},
-            meta: {},
-            props: {},
-            schema: str('ignored'),
-        } as unknown as React.ComponentProps<typeof StringInput>;
-        render(
-            <ThemeProvider>
-                <StringInput {...props} />
-            </ThemeProvider>,
-        );
-
-        expect(getQa()).toEqual(['SPAN:direct']);
-    });
-
-    test('a custom entity receives the resolved qa as a prop', () => {
+    test('a custom entity and layout receive the resolved qa as a prop', () => {
         const Custom: NodeEntity<JsonSchemaString> = ({qa}) => <span data-qa={qa} />;
+        const CustomLayout: NodeLayout<JsonSchemaString> = ({qa, children}) => (
+            <div data-qa={`${qa}-layout`}>{children}</div>
+        );
         renderSchema(
-            {field: {type: JsonSchemaType.String, nodeParameters: {entity: Custom, qa: 'custom'}}},
+            {
+                field: {
+                    type: JsonSchemaType.String,
+                    nodeParameters: {entity: Custom, layout: CustomLayout, qa: 'custom'},
+                },
+            },
             {},
         );
 
-        expect(getQa()).toEqual(['SPAN:custom']);
+        expect(getQa()).toEqual(['DIV:custom-layout', 'SPAN:custom']);
     });
 
     test.each([SchemaRendererMode.Form, SchemaRendererMode.Overview])(

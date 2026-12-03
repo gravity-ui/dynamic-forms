@@ -34,7 +34,7 @@ export const ArrayTable: NodeEntity<JsonSchemaArray, ArrayTableProps> = ({
     input,
     mode,
     props,
-    qa = input.name,
+    qa,
     schema,
     schemaPath,
     settings,

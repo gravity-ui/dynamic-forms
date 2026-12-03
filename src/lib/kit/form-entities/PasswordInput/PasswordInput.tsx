@@ -29,7 +29,7 @@ export const PasswordInput: NodeEntity<JsonSchemaString, PasswordInputProps> = (
     input,
     meta,
     props,
-    qa = input.name,
+    qa,
     schema,
     settings,
 }) => {

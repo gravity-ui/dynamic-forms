@@ -36,7 +36,7 @@ export const OneOfNested: NodeEntity<JsonSchemaObject, OneOfNestedProps> = ({
     meta,
     mode,
     props,
-    qa = input.name,
+    qa,
     schema,
     schemaPath,
     settings,
@@ -121,6 +121,7 @@ export const OneOfNested: NodeEntity<JsonSchemaObject, OneOfNestedProps> = ({
                         meta={togglerMeta}
                         mode={mode}
                         props={layoutProps}
+                        qa={togglerQa}
                         schema={togglerSchema}
                         schemaPath={togglerSchemaPath}
                     >
@@ -197,6 +198,7 @@ export const OneOfNested: NodeEntity<JsonSchemaObject, OneOfNestedProps> = ({
                 meta={meta}
                 mode={mode}
                 props={layoutProps || {}}
+                qa={qa}
                 schema={schema}
                 schemaPath={schemaPath}
                 settings={settings}

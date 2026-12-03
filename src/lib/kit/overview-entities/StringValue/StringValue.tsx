@@ -8,7 +8,7 @@ export interface StringValueProps extends Omit<LongValueProps, 'value'> {}
 export const StringValue: NodeEntity<JsonSchemaString, StringValueProps> = ({
     input,
     props,
-    qa = input.name,
+    qa,
     settings,
 }) => {
     if (!input.value) {

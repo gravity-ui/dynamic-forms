@@ -14,7 +14,7 @@ export interface StringNumberWithScaleValueProps extends Omit<LongValueProps, 'v
 export const StringNumberWithScaleValue: NodeEntity<
     JsonSchemaString,
     StringNumberWithScaleValueProps
-> = ({input, props, qa = input.name, settings}) => {
+> = ({input, props, qa, settings}) => {
     const {scale, viewType, ...restProps} = props;
 
     const level = React.useMemo(() => {

@@ -23,7 +23,7 @@ export interface SegmentedRadioGroupInputProps
 export const SegmentedRadioGroupInput: NodeEntity<
     JsonSchemaString,
     SegmentedRadioGroupInputProps
-> = ({input, meta, props, qa = input.name, schema, settings, ...restProps}) => {
+> = ({input, meta, props, qa, schema, settings, ...restProps}) => {
     const {onBlur, onChange, onFocus, value} = input;
     const {enumDescriptions, optionsDisabled, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};

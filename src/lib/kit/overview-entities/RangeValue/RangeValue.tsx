@@ -15,7 +15,7 @@ export interface RangeValueProps extends Omit<LongValueProps, 'value'> {
 export const RangeValue: NodeEntity<JsonSchemaObject, RangeValueProps> = ({
     input,
     props,
-    qa = input.name,
+    qa,
     settings,
 }) => {
     const {propertyKeys, separator = DASH, ...restProps} = props;

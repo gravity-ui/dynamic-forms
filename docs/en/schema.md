@@ -49,7 +49,7 @@ Kit entities put `data-qa` on their elements, built from the node name (`login`,
 - an array item — `<qa>-<index>` (`tag-0`, `tag-1`), so items stay distinguishable;
 - any other node — `qa` as is.
 
-Only the node's own values change; suffixes are kept (`<qa>-add-button`, `<qa>-remove-button`). Children are not affected and use their own name or `qa`. The value is still stored under the node name. Entities receive the resolved base as the `qa` prop; a `qa` in `entityProps` takes priority over it. `specToJsonSchema` maps `viewSpec.qa` to `nodeParameters.qa`.
+Only the node's own values change; suffixes are kept (`<qa>-add-button`, `<qa>-remove-button`). Children are not affected and use their own name or `qa`. The value is still stored under the node name. Entities and layouts receive the resolved base as the `qa` prop; a `qa` in `entityProps` takes priority over it. `specToJsonSchema` maps `viewSpec.qa` to `nodeParameters.qa`.
 
 ```ts
 const schema: JsonSchema = {

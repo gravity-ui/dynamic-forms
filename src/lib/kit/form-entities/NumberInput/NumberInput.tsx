@@ -30,7 +30,7 @@ export const NumberInput: NodeEntity<JsonSchemaNumber, NumberInputProps> = ({
     input,
     meta,
     props,
-    qa = input.name,
+    qa,
     schema,
     settings,
 }) => {

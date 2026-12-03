@@ -12,7 +12,7 @@ export interface SchemaRendererNodeContextValue extends FieldRenderProps<FieldVa
     name: string;
     parentValueEmpty: boolean;
     /** The node's `data-qa` base (getQaBase) */
-    qa?: string;
+    qa: string;
     schema: JsonSchema;
     schemaPath: string;
     settings?: SchemaRendererSettings;
