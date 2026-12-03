@@ -17,16 +17,29 @@ const b = block('array-remove-button');
 
 export interface ArrayRemoveButtonProps {
     name?: string;
+    /** Base for the button's `data-qa`; defaults to the node's QA base */
+    qa?: string;
     onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
-export const ArrayRemoveButton: React.FC<ArrayRemoveButtonProps> = ({name: nameProps, onClick}) => {
-    const {mode, name: contextName, headName, settings} = useSchemaRendererNodeContext();
+export const ArrayRemoveButton: React.FC<ArrayRemoveButtonProps> = ({
+    name: nameProps,
+    qa,
+    onClick,
+}) => {
+    const {
+        mode,
+        name: contextName,
+        headName,
+        qa: contextQa,
+        settings,
+    } = useSchemaRendererNodeContext();
 
     const form = useForm();
     const originalDestroyFlagRef = React.useRef<boolean>(null);
 
     const name = nameProps ?? contextName;
+    const qaBase = qa ?? contextQa;
 
     const arrayItem = isArrayItem(name);
     const tupleItem = isTupleItem(name, headName, form);
@@ -71,7 +84,7 @@ export const ArrayRemoveButton: React.FC<ArrayRemoveButtonProps> = ({name: nameP
                 view="flat-secondary"
                 onClick={removeItem}
                 size={settings?.size}
-                qa={`${name}-remove-button`}
+                qa={`${qaBase}-remove-button`}
             >
                 <Icon data={TrashBin} size={16} />
             </Button>

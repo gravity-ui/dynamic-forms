@@ -20,13 +20,13 @@ export interface TextAreaInputProps
         | 'onUpdate'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {}
 
 export const TextAreaInput: NodeEntity<JsonSchemaString, TextAreaInputProps> = ({
     input,
     meta,
     props,
+    qa,
     schema,
     settings,
 }) => {
@@ -41,6 +41,7 @@ export const TextAreaInput: NodeEntity<JsonSchemaString, TextAreaInputProps> = (
                 disabled={disabled || schema.readOnly}
                 hasClear
                 size={settings?.size}
+                qa={qa}
                 {...props}
                 value={input.value ?? ''}
                 onFocus={input.onFocus}
@@ -48,7 +49,6 @@ export const TextAreaInput: NodeEntity<JsonSchemaString, TextAreaInputProps> = (
                 onUpdate={input.onChange}
                 errorMessage={undefined}
                 validationState={getValidationState(meta)}
-                qa={input.name}
             />
         </EntityContainer>
     );

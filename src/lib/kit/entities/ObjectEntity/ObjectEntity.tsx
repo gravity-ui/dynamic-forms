@@ -15,6 +15,7 @@ export const ObjectEntity: NodeEntity<JsonSchemaObject, ObjectEntityProps> = ({
     meta,
     mode,
     props,
+    qa,
     schema,
     schemaPath,
     settings,
@@ -47,6 +48,7 @@ export const ObjectEntity: NodeEntity<JsonSchemaObject, ObjectEntityProps> = ({
                 meta={meta}
                 mode={mode}
                 props={layoutProps || {}}
+                qa={qa}
                 schema={schema}
                 schemaPath={schemaPath}
                 settings={settings}

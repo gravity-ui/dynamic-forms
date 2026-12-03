@@ -22,7 +22,6 @@ export interface StringNumberWithScaleInputProps
         | 'onUpdate'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {
     defaultType?: string;
     viewType?: string;
@@ -32,8 +31,8 @@ export interface StringNumberWithScaleInputProps
 export const StringNumberWithScaleInput: NodeEntity<
     JsonSchemaString,
     StringNumberWithScaleInputProps
-> = ({input, meta, props, schema, settings}) => {
-    const {name, onBlur, onChange, onFocus, value: inputValue} = input;
+> = ({input, meta, props, qa, schema, settings}) => {
+    const {onBlur, onChange, onFocus, value: inputValue} = input;
     const {defaultType, viewType, scale, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -123,13 +122,13 @@ export const StringNumberWithScaleInput: NodeEntity<
                     disabled={disabled || schema.readOnly}
                     hasClear
                     size={settings?.size}
+                    qa={qa}
                     {...restEntityProps}
                     {...preparedInputProps}
                     onBlur={onBlur}
                     onFocus={onFocus}
                     errorMessage={undefined}
                     validationState={getValidationState(meta)}
-                    qa={name}
                 />
             </div>
             {scaleOptions.length ? (
@@ -141,7 +140,7 @@ export const StringNumberWithScaleInput: NodeEntity<
                         onUpdate={setScaleValue}
                         multiple={false}
                         disabled={disabled || schema.readOnly || meta.error}
-                        qa={`${name}-scale`}
+                        qa={`${qa}-scale`}
                         size={settings?.size}
                     />
                 </div>

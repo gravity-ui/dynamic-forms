@@ -14,14 +14,7 @@ const b = block('segmented-radio-group-input');
 export interface SegmentedRadioGroupInputProps
     extends Omit<
         SegmentedRadioGroupProps,
-        | 'children'
-        | 'defaultValue'
-        | 'value'
-        | 'onFocus'
-        | 'onBlur'
-        | 'onChange'
-        | 'onUpdate'
-        | 'qa'
+        'children' | 'defaultValue' | 'value' | 'onFocus' | 'onBlur' | 'onChange' | 'onUpdate'
     > {
     enumDescriptions?: Record<string, string>;
     optionsDisabled?: Record<string, boolean>;
@@ -30,8 +23,8 @@ export interface SegmentedRadioGroupInputProps
 export const SegmentedRadioGroupInput: NodeEntity<
     JsonSchemaString,
     SegmentedRadioGroupInputProps
-> = ({input, meta, props, schema, settings, ...restProps}) => {
-    const {name, onBlur, onChange, onFocus, value} = input;
+> = ({input, meta, props, qa, schema, settings, ...restProps}) => {
+    const {onBlur, onChange, onFocus, value} = input;
     const {enumDescriptions, optionsDisabled, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -94,6 +87,7 @@ export const SegmentedRadioGroupInput: NodeEntity<
                     input={input}
                     meta={meta}
                     props={props}
+                    qa={qa}
                     schema={schema}
                     settings={settings}
                     {...restProps}
@@ -104,12 +98,12 @@ export const SegmentedRadioGroupInput: NodeEntity<
                     disabled={disabled || schema.readOnly}
                     options={options}
                     size={settings?.size}
+                    qa={qa}
                     {...restEntityProps}
                     value={value}
                     onFocus={onFocus}
                     onBlur={onBlur}
                     onUpdate={onUpdate}
-                    qa={name}
                 />
             )}
             <div className={b('checker')}>

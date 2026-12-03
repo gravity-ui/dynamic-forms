@@ -15,11 +15,12 @@ export interface ColorPickerInputProps extends Omit<ColorPickerProps, 'value' | 
 export const ColorPickerInput: NodeEntity<JsonSchemaString, ColorPickerInputProps> = ({
     input,
     props,
+    qa,
     meta,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value} = input;
+    const {onBlur, onChange, onFocus, value} = input;
     const {onOpenChange: onOpenChangeProps, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -41,11 +42,11 @@ export const ColorPickerInput: NodeEntity<JsonSchemaString, ColorPickerInputProp
             <ColorPicker
                 disabled={disabled || schema.readOnly}
                 size={settings?.size}
+                data-qa={qa}
                 {...restEntityProps}
                 value={value ?? ''}
                 onUpdate={onChange}
                 onOpenChange={onOpenChange}
-                data-qa={name}
             />
         </EntityContainer>
     );

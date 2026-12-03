@@ -11,7 +11,7 @@ import './RadioGroupInput.scss';
 const b = block('radio-group-input');
 
 export interface RadioGroupInputProps
-    extends Omit<RadioGroupProps, 'value' | 'onFocus' | 'onBlur' | 'onChange' | 'onUpdate' | 'qa'> {
+    extends Omit<RadioGroupProps, 'value' | 'onFocus' | 'onBlur' | 'onChange' | 'onUpdate'> {
     enumDescriptions?: Record<string, string>;
     optionsDisabled?: Record<string, boolean>;
 }
@@ -20,10 +20,11 @@ export const RadioGroupInput: NodeEntity<JsonSchemaString, RadioGroupInputProps>
     input,
     meta,
     props,
+    qa,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value} = input;
+    const {onBlur, onChange, onFocus, value} = input;
     const {enumDescriptions, optionsDisabled, direction = 'horizontal', ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -47,13 +48,13 @@ export const RadioGroupInput: NodeEntity<JsonSchemaString, RadioGroupInputProps>
                 options={options}
                 disabled={disabled || schema.readOnly}
                 size={settings?.size === 'xl' ? 'l' : 'm'}
+                qa={qa}
                 {...restEntityProps}
                 value={value}
                 onFocus={onFocus}
                 onBlur={onBlur}
                 onUpdate={onChange}
                 direction={direction}
-                qa={name}
             />
         </EntityContainer>
     );

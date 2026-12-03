@@ -16,17 +16,17 @@ export interface SliderInputProps
         | 'onUpdate'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {}
 
 export const SliderInput: NodeEntity<JsonSchemaNumber, SliderInputProps> = ({
     input,
     meta,
     props,
+    qa,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value: inputValue} = input;
+    const {onBlur, onChange, onFocus, value: inputValue} = input;
     const {disabled} = schema.nodeParameters?.flags || {};
 
     const value = isNaN(Number(inputValue)) ? undefined : Number(inputValue);
@@ -52,6 +52,7 @@ export const SliderInput: NodeEntity<JsonSchemaNumber, SliderInputProps> = ({
                 disabled={disabled || schema.readOnly}
                 tooltipDisplay="on"
                 size={settings?.size}
+                qa={qa}
                 {...props}
                 value={value}
                 onFocus={onFocus}
@@ -59,7 +60,6 @@ export const SliderInput: NodeEntity<JsonSchemaNumber, SliderInputProps> = ({
                 onUpdate={onUpdate}
                 errorMessage={undefined}
                 validationState={getValidationState(meta)}
-                qa={name}
             />
         </EntityContainer>
     );

@@ -27,6 +27,7 @@ export {
     defineNodeEntityConfig,
     defineNodeLayoutConfig,
     getParentName,
+    getQaBase,
     getServiceFieldName,
     getSchemaByPointer,
     isStringFloat,

@@ -30,10 +30,11 @@ export const DateInput: NodeEntity<JsonSchemaAny, DateInputProps> = ({
     input,
     meta,
     props,
+    qa,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value: inputValue} = input;
+    const {onBlur, onChange, onFocus, value: inputValue} = input;
     const {
         format = DEFAULT_DATE_FORMAT,
         outputFormat,
@@ -98,6 +99,7 @@ export const DateInput: NodeEntity<JsonSchemaAny, DateInputProps> = ({
                 disabled={disabled || schema.readOnly}
                 hasClear
                 size={settings?.size}
+                data-qa={qa}
                 {...restEntityProps}
                 value={value}
                 onFocus={onFocus as DatePickerProps['onFocus']}
@@ -106,7 +108,6 @@ export const DateInput: NodeEntity<JsonSchemaAny, DateInputProps> = ({
                 timeZone={timeZone}
                 errorMessage={undefined}
                 validationState={undefined}
-                data-qa={name}
             />
         </EntityContainer>
     );

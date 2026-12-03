@@ -35,6 +35,7 @@ export const StructureBuilder: NodeEntity<JsonSchemaObject, StructureBuilderProp
         meta,
         mode,
         props: entityProps,
+        qa,
         schema,
         schemaPath,
         settings,
@@ -80,6 +81,7 @@ export const StructureBuilder: NodeEntity<JsonSchemaObject, StructureBuilderProp
                     mode,
                     name: input.name,
                     parentValueEmpty: false,
+                    qa,
                     schema: item.schema,
                     schemaPath,
                     settings,
@@ -93,6 +95,7 @@ export const StructureBuilder: NodeEntity<JsonSchemaObject, StructureBuilderProp
                             meta={fakeMeta}
                             mode={mode}
                             props={kit.layoutProps || {}}
+                            qa={qa}
                             schema={item.schema}
                             schemaPath={schemaPath}
                             settings={settings}
@@ -105,7 +108,7 @@ export const StructureBuilder: NodeEntity<JsonSchemaObject, StructureBuilderProp
 
             return null;
         },
-        [headName, mode, input.name, schemaPath, settings, srState?.instanceId],
+        [headName, mode, input.name, qa, schemaPath, settings, srState?.instanceId],
     );
 
     const content = React.useMemo(
@@ -142,6 +145,7 @@ export const StructureBuilder: NodeEntity<JsonSchemaObject, StructureBuilderProp
                 meta={meta}
                 mode={mode}
                 props={layoutProps || {}}
+                qa={qa}
                 schema={schema}
                 schemaPath={schemaPath}
                 settings={settings}

@@ -23,17 +23,17 @@ export interface PasswordInputProps
         | 'onUpdate'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {}
 
 export const PasswordInput: NodeEntity<JsonSchemaString, PasswordInputProps> = ({
     input,
     meta,
     props,
+    qa,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value} = input;
+    const {onBlur, onChange, onFocus, value} = input;
     const {disabled} = schema.nodeParameters?.flags || {};
 
     return (
@@ -44,6 +44,7 @@ export const PasswordInput: NodeEntity<JsonSchemaString, PasswordInputProps> = (
                 disabled={disabled || schema.readOnly}
                 hasClear
                 size={settings?.size}
+                qa={qa}
                 {...props}
                 value={value ?? ''}
                 onFocus={onFocus}
@@ -51,7 +52,6 @@ export const PasswordInput: NodeEntity<JsonSchemaString, PasswordInputProps> = (
                 onUpdate={onChange}
                 errorMessage={undefined}
                 validationState={getValidationState(meta)}
-                qa={name}
             />
         </EntityContainer>
     );

@@ -6,16 +6,16 @@ The whole public API is available from `@gravity-ui/dynamic-forms` (re-export of
 
 ## Core components and hooks
 
-| Export                                                               | Role                                                                                                         |
-| :------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
-| `SchemaRenderer`                                                     | Component. Calls `useSchemaRenderer` and renders the root node with `schemaPath="#"`.                        |
-| `useSchemaRenderer`                                                  | Hook. Lifts state into the service field, attaches the validator, wraps `form.submit`. Returns `validate`.   |
-| `SchemaRendererNode`                                                 | A single tree node. Composite entities render children with it.                                              |
-| `useSchemaRendererState`                                             | Reads the service field `SchemaRendererState`, re-renders on selected events.                                |
-| `useSchemaRendererTools`                                             | Imperative: schema patches, external errors, userContext. Inside the same `Form`.                            |
-| `useSchemaRendererNodeContext`                                       | The nearest node's context: `input`, `meta`, `schema`, `schemaPath`, `name`, `headName`, `mode`, `settings`. |
-| `SchemaRendererNodeContext` / `createSchemaRendererNodeContextRuler` | Node store-context. Needed by entities rendered without `SchemaRendererNode` (the `one_of_nested` toggler).  |
-| `getRenderKit`                                                       | From config and schema assembles `Entity`, `Layout` and their props for form and overview.                   |
+| Export                                                               | Role                                                                                                               |
+| :------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| `SchemaRenderer`                                                     | Component. Calls `useSchemaRenderer` and renders the root node with `schemaPath="#"`.                              |
+| `useSchemaRenderer`                                                  | Hook. Lifts state into the service field, attaches the validator, wraps `form.submit`. Returns `validate`.         |
+| `SchemaRendererNode`                                                 | A single tree node. Composite entities render children with it.                                                    |
+| `useSchemaRendererState`                                             | Reads the service field `SchemaRendererState`, re-renders on selected events.                                      |
+| `useSchemaRendererTools`                                             | Imperative: schema patches, external errors, userContext. Inside the same `Form`.                                  |
+| `useSchemaRendererNodeContext`                                       | The nearest node's context: `input`, `meta`, `schema`, `schemaPath`, `name`, `qa`, `headName`, `mode`, `settings`. |
+| `SchemaRendererNodeContext` / `createSchemaRendererNodeContextRuler` | Node store-context. Needed by entities rendered without `SchemaRendererNode` (the `one_of_nested` toggler).        |
+| `getRenderKit`                                                       | From config and schema assembles `Entity`, `Layout` and their props for form and overview.                         |
 
 ## SchemaRenderer and useSchemaRenderer props
 
@@ -58,14 +58,15 @@ Keep `config`, `errorMessages` and `userContext` as stable references: changing 
 
 ## Utilities and definers
 
-| Export                                              | What it does                                                                              |
-| :-------------------------------------------------- | :---------------------------------------------------------------------------------------- |
-| `getServiceFieldName`                               | The service field name by `name`.                                                         |
-| `getParentName`                                     | The parent path. `getParentName('a.b')` → `'a'`, `getParentName('profile')` → `''`.       |
-| `getSchemaByPointer`                                | Schema by JSON Pointer, mixing in the `$ref` target at each step, guarded against cycles. |
-| `isStringNumber` / `isStringInt` / `isStringFloat`  | Numeric string checks for `stringNumber`.                                                 |
-| `defineNodeEntityConfig` / `defineNodeLayoutConfig` | Type-safe entity and layout config entries: `Component` and `defaultProps`.               |
-| `createNodeParametersDefiner`                       | From a config returns `defineNodeParameters` with key and props hints.                    |
+| Export                                              | What it does                                                                                                  |
+| :-------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
+| `getServiceFieldName`                               | The service field name by `name`.                                                                             |
+| `getParentName`                                     | The parent path. `getParentName('a.b')` → `'a'`, `getParentName('profile')` → `''`.                           |
+| `getQaBase`                                         | The `data-qa` base for a name and schema: `nodeParameters.qa`, `<qa>-<index>` for array items, else the name. |
+| `getSchemaByPointer`                                | Schema by JSON Pointer, mixing in the `$ref` target at each step, guarded against cycles.                     |
+| `isStringNumber` / `isStringInt` / `isStringFloat`  | Numeric string checks for `stringNumber`.                                                                     |
+| `defineNodeEntityConfig` / `defineNodeLayoutConfig` | Type-safe entity and layout config entries: `Component` and `defaultProps`.                                   |
+| `createNodeParametersDefiner`                       | From a config returns `defineNodeParameters` with key and props hints.                                        |
 
 ## Kit exports
 

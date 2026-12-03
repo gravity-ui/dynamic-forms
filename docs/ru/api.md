@@ -6,16 +6,16 @@
 
 ## Компоненты и хуки core
 
-| Экспорт                                                              | Роль                                                                                                            |
-| :------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
-| `SchemaRenderer`                                                     | Компонент. Вызывает `useSchemaRenderer` и рисует корневой узел с `schemaPath="#"`.                              |
-| `useSchemaRenderer`                                                  | Хук. Поднимает состояние в служебном поле, вешает валидатор, оборачивает `form.submit`. Возвращает `validate`.  |
-| `SchemaRendererNode`                                                 | Один узел дерева. Составные сущности рисуют детей им.                                                           |
-| `useSchemaRendererState`                                             | Читает `SchemaRendererState` служебного поля, перерисовка по выбранным событиям.                                |
-| `useSchemaRendererTools`                                             | Императив: патчи схемы, внешние ошибки, userContext. Внутри той же `Form`.                                      |
-| `useSchemaRendererNodeContext`                                       | Контекст ближайшего узла: `input`, `meta`, `schema`, `schemaPath`, `name`, `headName`, `mode`, `settings`.      |
-| `SchemaRendererNodeContext` / `createSchemaRendererNodeContextRuler` | Стор-контекст узла. Нужен сущностям, которые рисуются без `SchemaRendererNode` (переключатель `one_of_nested`). |
-| `getRenderKit`                                                       | По конфигу и схеме собирает `Entity`, `Layout` и их props для формы и обзора.                                   |
+| Экспорт                                                              | Роль                                                                                                             |
+| :------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
+| `SchemaRenderer`                                                     | Компонент. Вызывает `useSchemaRenderer` и рисует корневой узел с `schemaPath="#"`.                               |
+| `useSchemaRenderer`                                                  | Хук. Поднимает состояние в служебном поле, вешает валидатор, оборачивает `form.submit`. Возвращает `validate`.   |
+| `SchemaRendererNode`                                                 | Один узел дерева. Составные сущности рисуют детей им.                                                            |
+| `useSchemaRendererState`                                             | Читает `SchemaRendererState` служебного поля, перерисовка по выбранным событиям.                                 |
+| `useSchemaRendererTools`                                             | Императив: патчи схемы, внешние ошибки, userContext. Внутри той же `Form`.                                       |
+| `useSchemaRendererNodeContext`                                       | Контекст ближайшего узла: `input`, `meta`, `schema`, `schemaPath`, `name`, `qa`, `headName`, `mode`, `settings`. |
+| `SchemaRendererNodeContext` / `createSchemaRendererNodeContextRuler` | Стор-контекст узла. Нужен сущностям, которые рисуются без `SchemaRendererNode` (переключатель `one_of_nested`).  |
+| `getRenderKit`                                                       | По конфигу и схеме собирает `Entity`, `Layout` и их props для формы и обзора.                                    |
 
 ## Пропсы SchemaRenderer и useSchemaRenderer
 
@@ -58,14 +58,15 @@
 
 ## Утилиты и definers
 
-| Экспорт                                             | Что делает                                                                            |
-| :-------------------------------------------------- | :------------------------------------------------------------------------------------ |
-| `getServiceFieldName`                               | Имя служебного поля по `name`.                                                        |
-| `getParentName`                                     | Родительский путь. `getParentName('a.b')` → `'a'`, `getParentName('profile')` → `''`. |
-| `getSchemaByPointer`                                | Схема по JSON Pointer с подмешиванием `$ref` на каждом шаге и защитой от циклов.      |
-| `isStringNumber` / `isStringInt` / `isStringFloat`  | Проверка числовой строки для `stringNumber`.                                          |
-| `defineNodeEntityConfig` / `defineNodeLayoutConfig` | Типобезопасная запись сущности и лейаута в конфиг: `Component` и `defaultProps`.      |
-| `createNodeParametersDefiner`                       | По конфигу возвращает `defineNodeParameters` с подсказками ключей и props.            |
+| Экспорт                                             | Что делает                                                                                               |
+| :-------------------------------------------------- | :------------------------------------------------------------------------------------------------------- |
+| `getServiceFieldName`                               | Имя служебного поля по `name`.                                                                           |
+| `getParentName`                                     | Родительский путь. `getParentName('a.b')` → `'a'`, `getParentName('profile')` → `''`.                    |
+| `getQaBase`                                         | Основа `data-qa` по имени и схеме: `nodeParameters.qa`, `<qa>-<индекс>` для элемента массива, иначе имя. |
+| `getSchemaByPointer`                                | Схема по JSON Pointer с подмешиванием `$ref` на каждом шаге и защитой от циклов.                         |
+| `isStringNumber` / `isStringInt` / `isStringFloat`  | Проверка числовой строки для `stringNumber`.                                                             |
+| `defineNodeEntityConfig` / `defineNodeLayoutConfig` | Типобезопасная запись сущности и лейаута в конфиг: `Component` и `defaultProps`.                         |
+| `createNodeParametersDefiner`                       | По конфигу возвращает `defineNodeParameters` с подсказками ключей и props.                               |
 
 ## Экспорты kit
 

@@ -7,13 +7,14 @@ import isNumber from 'lodash/isNumber';
 import type {JsonSchemaNumber, NodeEntity} from '../../../core';
 import {EmptyEntityValue, EntityContainer, LongValue, type LongValueProps} from '../../components';
 
-export interface NumberWithScaleValueProps extends Omit<LongValueProps, 'qa' | 'value'> {
+export interface NumberWithScaleValueProps extends Omit<LongValueProps, 'value'> {
     scale?: Record<string, {title: string; factor: number}>;
     viewType?: string;
 }
 export const NumberWithScaleValue: NodeEntity<JsonSchemaNumber, NumberWithScaleValueProps> = ({
     input,
     props,
+    qa,
     settings,
 }) => {
     const {scale, viewType, ...restProps} = props;
@@ -46,9 +47,9 @@ export const NumberWithScaleValue: NodeEntity<JsonSchemaNumber, NumberWithScaleV
         <EntityContainer width="fit" fill="populated" direction="row" gap="spacing-half">
             <LongValue
                 variant={settings?.textVariant}
+                qa={qa}
                 {...restProps}
                 value={input.value / (level?.factor || 1)}
-                qa={input.name}
             />
             {level?.title ? (
                 <Text variant={settings?.textVariant} color="secondary">

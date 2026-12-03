@@ -11,19 +11,17 @@ import './CheckboxInput.scss';
 const b = block('checkbox-input');
 
 export interface CheckboxInputProps
-    extends Omit<
-        CheckboxProps,
-        'checked' | 'onFocus' | 'onBlur' | 'onChange' | 'onUpdate' | 'qa'
-    > {}
+    extends Omit<CheckboxProps, 'checked' | 'onFocus' | 'onBlur' | 'onChange' | 'onUpdate'> {}
 
 export const CheckboxInput: NodeEntity<JsonSchemaBoolean, CheckboxInputProps> = ({
     input,
     props,
+    qa,
     meta,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value} = input;
+    const {onBlur, onChange, onFocus, value} = input;
     const {disabled} = schema.nodeParameters?.flags || {};
 
     const onUpdate = React.useCallback(
@@ -43,12 +41,12 @@ export const CheckboxInput: NodeEntity<JsonSchemaBoolean, CheckboxInputProps> = 
             <Checkbox
                 disabled={disabled || schema.readOnly}
                 size={settings?.size === 'xl' ? 'l' : 'm'}
+                qa={qa}
                 {...props}
                 checked={value ?? false}
                 onFocus={onFocus}
                 onBlur={onBlur}
                 onUpdate={onUpdate}
-                qa={name}
             />
         </EntityContainer>
     );
