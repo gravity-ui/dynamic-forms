@@ -48,7 +48,7 @@ describe('validate strings', () => {
                 data: {maxLength: 5, length: 6, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -80,7 +80,7 @@ describe('validate strings', () => {
                 data: {maxLength: 5, length: 6, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -112,7 +112,7 @@ describe('validate strings', () => {
                 data: {maxLength: 5, length: 6, pointer: '#', schema: schema.allOf![0], value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             form.registerField<any>('', () => {}, {}, {data: {schemaPath: '#'}});
 
@@ -145,7 +145,7 @@ describe('validate strings', () => {
                 data: {maxLength: 5, length: 6, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -205,7 +205,7 @@ describe('validate strings', () => {
                 data: {minLength: 5, length: 2, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -237,7 +237,7 @@ describe('validate strings', () => {
                 data: {minLength: 5, length: 2, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -269,7 +269,7 @@ describe('validate strings', () => {
                 data: {minLength: 5, length: 2, pointer: '#', schema: schema.allOf![0], value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             form.registerField<any>('', () => {}, {}, {data: {schemaPath: '#'}});
 
@@ -302,7 +302,7 @@ describe('validate strings', () => {
                 data: {minLength: 5, length: 2, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -376,7 +376,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -415,7 +415,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -454,7 +454,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             form.registerField<any>('', () => {}, {}, {data: {schemaPath: '#'}});
 
@@ -494,7 +494,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -554,7 +554,7 @@ describe('validate strings', () => {
                 data: {maximum: '10', length: value, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -586,7 +586,7 @@ describe('validate strings', () => {
                 data: {maximum: '10', length: value, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -624,7 +624,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             form.registerField<any>('', () => {}, {}, {data: {schemaPath: '#'}});
 
@@ -657,7 +657,7 @@ describe('validate strings', () => {
                 data: {maximum: '10', length: value, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -717,7 +717,7 @@ describe('validate strings', () => {
                 data: {minimum: '8', length: value, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -749,7 +749,7 @@ describe('validate strings', () => {
                 data: {minimum: '8', length: value, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -787,7 +787,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             form.registerField<any>('', () => {}, {}, {data: {schemaPath: '#'}});
 
@@ -820,7 +820,7 @@ describe('validate strings', () => {
                 data: {minimum: '8', length: value, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -880,7 +880,7 @@ describe('validate strings', () => {
                 data: {maximum: '10', length: value, value, pointer: '#', schema},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -912,7 +912,7 @@ describe('validate strings', () => {
                 data: {maximum: '10', length: value, value, pointer: '#', schema},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -950,7 +950,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             form.registerField<any>('', () => {}, {}, {data: {schemaPath: '#'}});
 
@@ -983,7 +983,7 @@ describe('validate strings', () => {
                 data: {maximum: '10', length: value, value, pointer: '#', schema},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1043,7 +1043,7 @@ describe('validate strings', () => {
                 data: {minimum: '8', length: value, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1075,7 +1075,7 @@ describe('validate strings', () => {
                 data: {minimum: '8', length: value, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1113,7 +1113,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             form.registerField<any>('', () => {}, {}, {data: {schemaPath: '#'}});
 
@@ -1146,7 +1146,7 @@ describe('validate strings', () => {
                 data: {minimum: '8', length: value, pointer: '#', schema, value},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1206,7 +1206,7 @@ describe('validate strings', () => {
                 data: {multipleOf: '2', value, pointer: '#', schema},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1238,7 +1238,7 @@ describe('validate strings', () => {
                 data: {multipleOf: '2', value, pointer: '#', schema},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1270,7 +1270,7 @@ describe('validate strings', () => {
                 data: {multipleOf: '2', value, pointer: '#', schema: schema.allOf![0]},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             form.registerField<any>('', () => {}, {}, {data: {schemaPath: '#'}});
 
@@ -1303,7 +1303,7 @@ describe('validate strings', () => {
                 data: {multipleOf: '2', value, pointer: '#', schema},
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1398,7 +1398,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1436,7 +1436,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1474,7 +1474,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             form.registerField<any>('', () => {}, {}, {data: {schemaPath: '#'}});
 
@@ -1513,7 +1513,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1576,7 +1576,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1613,7 +1613,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -1650,7 +1650,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             form.registerField<any>('', () => {}, {}, {data: {schemaPath: '#'}});
 
@@ -1686,7 +1686,7 @@ describe('validate strings', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,

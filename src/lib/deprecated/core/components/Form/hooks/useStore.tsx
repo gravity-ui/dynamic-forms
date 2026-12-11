@@ -30,7 +30,7 @@ export const useStore = (name: string) => {
         };
     });
 
-    const submitFailed = formState.submitFailed;
+    const submitFailed = formState.submitFailed ?? false;
 
     const tools = React.useMemo(
         () => ({
