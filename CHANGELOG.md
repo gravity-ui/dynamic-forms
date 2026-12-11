@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.2.0](https://github.com/gravity-ui/dynamic-forms/compare/v6.1.0...v6.2.0) (2026-12-11)
+
+
+### Features
+
+* support custom data-qa via viewSpec.qa and nodeParameters.qa ([#479](https://github.com/gravity-ui/dynamic-forms/issues/479)) ([dcfd741](https://github.com/gravity-ui/dynamic-forms/commit/dcfd7410ac3ed11eec0f259676ea35bbc3a971e1))
+* support React 19 with React Final Form 7 ([#482](https://github.com/gravity-ui/dynamic-forms/issues/482)) ([1ca2a68](https://github.com/gravity-ui/dynamic-forms/commit/1ca2a68df7ad362e9c78c6839c62ba06d23a3a9f))
+
+
+### Bug Fixes
+
+* configure trusted publishing ([#480](https://github.com/gravity-ui/dynamic-forms/issues/480)) ([235c2a9](https://github.com/gravity-ui/dynamic-forms/commit/235c2a939fc6f60b4d488ef783d3d4d8d4b0f935))
+
 ## [6.1.0](https://github.com/gravity-ui/dynamic-forms/compare/v6.0.0...v6.1.0) (2026-11-17)
 
 
