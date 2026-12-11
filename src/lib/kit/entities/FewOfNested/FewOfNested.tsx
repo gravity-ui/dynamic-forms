@@ -12,6 +12,7 @@ import {
     SchemaRendererNode,
     SchemaRendererNodeContext,
     createSchemaRendererNodeContextRuler,
+    getQaBase,
     getRenderKit,
     useSchemaRendererState,
 } from '../../../core';
@@ -36,6 +37,7 @@ export const FewOfNested: NodeEntity<JsonSchemaObject, FewOfNestedProps> = ({
     meta,
     mode,
     props,
+    qa,
     schema,
     schemaPath,
     settings,
@@ -64,6 +66,8 @@ export const FewOfNested: NodeEntity<JsonSchemaObject, FewOfNestedProps> = ({
         const {Entity, Layout, entityProps, independent, layoutProps} = renderKit[mode];
 
         const togglerName = `${name}._____toggler`;
+
+        const togglerQa = getQaBase(`${qa}._____toggler`, togglerSchema);
         const togglerSchemaPath = '___stub';
         const togglerInput = {
             ...input,
@@ -98,6 +102,7 @@ export const FewOfNested: NodeEntity<JsonSchemaObject, FewOfNestedProps> = ({
                     meta={togglerMeta}
                     mode={mode}
                     props={entityProps}
+                    qa={togglerQa}
                     schema={togglerSchema}
                     schemaPath={togglerSchemaPath}
                 />
@@ -111,6 +116,7 @@ export const FewOfNested: NodeEntity<JsonSchemaObject, FewOfNestedProps> = ({
                         meta={togglerMeta}
                         mode={mode}
                         props={layoutProps}
+                        qa={togglerQa}
                         schema={togglerSchema}
                         schemaPath={togglerSchemaPath}
                     >
@@ -127,6 +133,7 @@ export const FewOfNested: NodeEntity<JsonSchemaObject, FewOfNestedProps> = ({
             mode,
             name: togglerName,
             parentValueEmpty: !input.value,
+            qa: togglerQa,
             schema: togglerSchema,
             schemaPath: togglerSchemaPath,
             settings,
@@ -187,6 +194,7 @@ export const FewOfNested: NodeEntity<JsonSchemaObject, FewOfNestedProps> = ({
                 meta={meta}
                 mode={mode}
                 props={layoutProps || {}}
+                qa={qa}
                 schema={schema}
                 schemaPath={schemaPath}
                 settings={settings}

@@ -25,6 +25,7 @@ export const ArrayEntity: NodeEntity<JsonSchemaArray, ArrayEntityProps> = ({
     input,
     mode,
     props,
+    qa,
     schema,
     schemaPath,
     settings,
@@ -52,7 +53,7 @@ export const ArrayEntity: NodeEntity<JsonSchemaArray, ArrayEntityProps> = ({
                 className={b('add-button')}
                 onClick={onClick}
                 disabled={disabled || schema.readOnly}
-                qa={`${name}-add-button`}
+                qa={`${qa}-add-button`}
                 size={settings?.size}
             >
                 <Icon data={Plus} size={14} />
@@ -62,11 +63,11 @@ export const ArrayEntity: NodeEntity<JsonSchemaArray, ArrayEntityProps> = ({
     }, [
         props.addButtonText,
         disabled,
-        name,
         onBlur,
         onChange,
         onFocus,
         overviewFlag,
+        qa,
         schema.items,
         schema.readOnly,
         settings?.size,

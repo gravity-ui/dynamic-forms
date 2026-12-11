@@ -10,6 +10,7 @@ import {
     SchemaRendererMode,
     SchemaRendererNode,
 } from '../../../core';
+import {getQaBase} from '../../../core';
 import {
     ArrayRemoveButton,
     EmptyEntityValue,
@@ -33,6 +34,7 @@ export const ArrayTable: NodeEntity<JsonSchemaArray, ArrayTableProps> = ({
     input,
     mode,
     props,
+    qa,
     schema,
     schemaPath,
     settings,
@@ -60,7 +62,7 @@ export const ArrayTable: NodeEntity<JsonSchemaArray, ArrayTableProps> = ({
                 className={b('add-button')}
                 onClick={onClick}
                 disabled={disabled || schema.readOnly}
-                qa={`${name}-add-button`}
+                qa={`${qa}-add-button`}
                 size={settings?.size}
             >
                 <Icon data={Plus} size={14} />
@@ -70,11 +72,11 @@ export const ArrayTable: NodeEntity<JsonSchemaArray, ArrayTableProps> = ({
     }, [
         props.addButtonText,
         disabled,
-        name,
         onBlur,
         onChange,
         onFocus,
         overviewFlag,
+        qa,
         schema.items,
         schema.readOnly,
         settings?.size,
@@ -110,6 +112,7 @@ export const ArrayTable: NodeEntity<JsonSchemaArray, ArrayTableProps> = ({
         let tupleItems = false;
         let rowsCount = value?.length || 0;
         let withRemoveButton = true;
+        const itemsSchema = Array.isArray(schema.items) ? undefined : schema.items;
 
         const getItemName = (index: number, property?: string) =>
             `${name}[${index}]${property === undefined ? '' : `.${property}`}`;
@@ -182,7 +185,10 @@ export const ArrayTable: NodeEntity<JsonSchemaArray, ArrayTableProps> = ({
                         ))}
                         {withRemoveButton ? (
                             <div className={b('cell')}>
-                                <ArrayRemoveButton name={`${name}[${rIndex}]`} />
+                                <ArrayRemoveButton
+                                    name={`${name}[${rIndex}]`}
+                                    qa={getQaBase(`${name}[${rIndex}]`, itemsSchema)}
+                                />
                             </div>
                         ) : null}
                     </div>

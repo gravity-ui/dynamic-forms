@@ -51,7 +51,7 @@ describe('validate booleans', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -88,7 +88,7 @@ describe('validate booleans', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,
@@ -125,7 +125,7 @@ describe('validate booleans', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             form.registerField<any>('', () => {}, {}, {data: {schemaPath: '#'}});
 
@@ -161,7 +161,7 @@ describe('validate booleans', () => {
                 },
             };
             const node = getSchemaRootNode({schema});
-            const form = createForm({onSubmit: () => {}, initialValues: value});
+            const form = createForm<typeof value>({onSubmit: () => {}, initialValues: value});
 
             const params = {
                 error,

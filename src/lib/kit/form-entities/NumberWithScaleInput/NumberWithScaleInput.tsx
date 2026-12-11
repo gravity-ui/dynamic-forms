@@ -22,7 +22,6 @@ export interface NumberWithScaleInputProps
         | 'onUpdate'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {
     defaultType?: string;
     scale?: Record<string, {title: string; factor: number}>;
@@ -33,10 +32,11 @@ export const NumberWithScaleInput: NodeEntity<JsonSchemaNumber, NumberWithScaleI
     input,
     meta,
     props,
+    qa,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value: inputValue} = input;
+    const {onBlur, onChange, onFocus, value: inputValue} = input;
     const {defaultType, viewType, scale, max, min, step, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -119,13 +119,13 @@ export const NumberWithScaleInput: NodeEntity<JsonSchemaNumber, NumberWithScaleI
                     allowDecimal
                     hasClear
                     size={settings?.size}
+                    qa={qa}
                     {...restEntityProps}
                     {...preparedInputProps}
                     onBlur={onBlur}
                     onFocus={onFocus}
                     errorMessage={undefined}
                     validationState={getValidationState(meta)}
-                    qa={name}
                 />
             </div>
             {scaleOptions.length ? (

@@ -17,7 +17,6 @@ export interface RangeSliderInputProps
         | 'onUpdate'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {
     propertyKeys?: [string, string];
 }
@@ -26,10 +25,11 @@ export const RangeSliderInput: NodeEntity<JsonSchemaObject, RangeSliderInputProp
     input,
     meta,
     props,
+    qa,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value: inputValue} = input;
+    const {onBlur, onChange, onFocus, value: inputValue} = input;
     const {propertyKeys, ...restEntityProps} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -74,6 +74,7 @@ export const RangeSliderInput: NodeEntity<JsonSchemaObject, RangeSliderInputProp
                 disabled={disabled || schema.readOnly}
                 tooltipDisplay="on"
                 size={settings?.size}
+                qa={qa}
                 {...restEntityProps}
                 defaultValue={defaultValue}
                 value={value}
@@ -82,7 +83,6 @@ export const RangeSliderInput: NodeEntity<JsonSchemaObject, RangeSliderInputProp
                 onUpdate={onUpdate}
                 errorMessage={undefined}
                 validationState={getValidationState(meta)}
-                qa={name}
             />
         </EntityContainer>
     );

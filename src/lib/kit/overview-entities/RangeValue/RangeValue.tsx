@@ -7,7 +7,7 @@ import type {JsonSchemaObject, NodeEntity} from '../../../core';
 import {EmptyEntityValue, EntityContainer, LongValue, type LongValueProps} from '../../components';
 import {DASH} from '../../constants';
 
-export interface RangeValueProps extends Omit<LongValueProps, 'qa' | 'value'> {
+export interface RangeValueProps extends Omit<LongValueProps, 'value'> {
     propertyKeys?: [string, string];
     separator?: string;
 }
@@ -15,6 +15,7 @@ export interface RangeValueProps extends Omit<LongValueProps, 'qa' | 'value'> {
 export const RangeValue: NodeEntity<JsonSchemaObject, RangeValueProps> = ({
     input,
     props,
+    qa,
     settings,
 }) => {
     const {propertyKeys, separator = DASH, ...restProps} = props;
@@ -37,18 +38,18 @@ export const RangeValue: NodeEntity<JsonSchemaObject, RangeValueProps> = ({
         >
             <LongValue
                 variant={settings?.textVariant}
+                qa={`${qa}.${fromKey}`}
                 {...restProps}
                 value={from}
-                qa={`${input.name}.${fromKey}`}
             />
             <Text variant={settings?.textVariant} color="secondary">
                 {separator}
             </Text>
             <LongValue
                 variant={settings?.textVariant}
+                qa={`${qa}.${toKey}`}
                 {...restProps}
                 value={to}
-                qa={`${input.name}.${toKey}`}
             />
         </EntityContainer>
     );

@@ -11,16 +11,17 @@ import './SwitchInput.scss';
 const b = block('switch-input');
 
 export interface SwitchInputProps
-    extends Omit<SwitchProps, 'checked' | 'onFocus' | 'onBlur' | 'onChange' | 'onUpdate' | 'qa'> {}
+    extends Omit<SwitchProps, 'checked' | 'onFocus' | 'onBlur' | 'onChange' | 'onUpdate'> {}
 
 export const SwitchInput: NodeEntity<JsonSchemaBoolean, SwitchInputProps> = ({
     input,
     meta,
     props,
+    qa,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value} = input;
+    const {onBlur, onChange, onFocus, value} = input;
     const {disabled} = schema.nodeParameters?.flags || {};
 
     const onUpdate = React.useCallback(
@@ -55,12 +56,12 @@ export const SwitchInput: NodeEntity<JsonSchemaBoolean, SwitchInputProps> = ({
             <Switch
                 disabled={disabled || schema.readOnly}
                 size={size}
+                qa={qa}
                 {...props}
                 checked={value ?? false}
                 onFocus={onFocus}
                 onBlur={onBlur}
                 onUpdate={onUpdate}
-                qa={name}
             />
         </EntityContainer>
     );

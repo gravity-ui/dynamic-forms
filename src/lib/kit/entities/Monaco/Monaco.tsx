@@ -30,6 +30,7 @@ export const Monaco: NodeEntity<JsonSchemaString, MonacoProps> = ({
     meta,
     mode,
     props,
+    qa,
     schema,
 }) => {
     const {name, onBlur, onChange, onFocus, value} = input;
@@ -166,7 +167,7 @@ export const Monaco: NodeEntity<JsonSchemaString, MonacoProps> = ({
                 toggleDialogVisibility={toggleDialogOpen}
                 width={width}
                 withDialog={withDialog}
-                qa={name}
+                qa={qa}
             >
                 {control}
             </MonacoContainer>
@@ -179,7 +180,7 @@ export const Monaco: NodeEntity<JsonSchemaString, MonacoProps> = ({
                         toggleDialogVisibility={toggleDialogOpen}
                         width="80vw"
                         withDialog={withDialog}
-                        qa={name}
+                        qa={qa}
                     >
                         {control}
                     </MonacoContainer>

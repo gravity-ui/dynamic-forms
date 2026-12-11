@@ -8,11 +8,12 @@ import './ColorPickerValue.scss';
 
 const b = block('color-picker-value');
 
-export interface ColorPickerValueProps extends Omit<LongValueProps, 'qa' | 'value'> {}
+export interface ColorPickerValueProps extends Omit<LongValueProps, 'value'> {}
 
 export const ColorPickerValue: NodeEntity<JsonSchemaString, ColorPickerValueProps> = ({
     input,
     props,
+    qa,
     settings,
 }) => {
     if (!input.value) {
@@ -28,12 +29,7 @@ export const ColorPickerValue: NodeEntity<JsonSchemaString, ColorPickerValueProp
             gap="spacing-1"
             alignItems="center"
         >
-            <LongValue
-                variant={settings?.textVariant}
-                {...props}
-                value={input.value}
-                qa={input.name}
-            />
+            <LongValue variant={settings?.textVariant} qa={qa} {...props} value={input.value} />
             {typeof CSS !== 'undefined' &&
             typeof CSS.supports === 'function' &&
             CSS.supports('color', input.value) ? (

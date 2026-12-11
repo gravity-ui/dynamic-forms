@@ -19,11 +19,12 @@ export interface CheckboxGroupInputProps {
 export const CheckboxGroupInput: NodeEntity<JsonSchemaArray, CheckboxGroupInputProps> = ({
     input,
     props,
+    qa,
     meta,
     schema,
     settings,
 }) => {
-    const {name, onBlur, onChange, onFocus, value: inputValue} = input;
+    const {onBlur, onChange, onFocus, value: inputValue} = input;
     const {enumDescriptions, direction = 'row', optionsDisabled} = props;
     const {disabled} = schema.nodeParameters?.flags || {};
 
@@ -85,7 +86,7 @@ export const CheckboxGroupInput: NodeEntity<JsonSchemaArray, CheckboxGroupInputP
                         content={text}
                         disabled={disabled || optionsDisabled?.[optionValue] || schema.readOnly}
                         size={settings?.size === 'xl' ? 'l' : 'm'}
-                        qa={`${name}-${optionValue}`}
+                        qa={`${qa}-${optionValue}`}
                     />
                 </Flex>
             ))}

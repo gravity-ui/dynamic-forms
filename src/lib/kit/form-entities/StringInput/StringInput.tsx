@@ -21,13 +21,13 @@ export interface StringInputProps
         | 'onUpdate'
         | 'errorMessage'
         | 'validationState'
-        | 'qa'
     > {}
 
 export const StringInput: NodeEntity<JsonSchemaString, StringInputProps> = ({
     input,
     meta,
     props,
+    qa,
     schema,
     settings,
 }) => {
@@ -40,6 +40,7 @@ export const StringInput: NodeEntity<JsonSchemaString, StringInputProps> = ({
                 disabled={disabled || schema.readOnly}
                 hasClear
                 size={settings?.size}
+                qa={qa}
                 {...props}
                 value={input.value ?? ''}
                 onFocus={input.onFocus}
@@ -47,7 +48,6 @@ export const StringInput: NodeEntity<JsonSchemaString, StringInputProps> = ({
                 onUpdate={input.onChange}
                 errorMessage={undefined}
                 validationState={getValidationState(meta)}
-                qa={input.name}
                 type="text"
             />
         </EntityContainer>

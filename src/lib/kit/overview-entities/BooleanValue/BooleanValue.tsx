@@ -6,7 +6,7 @@ import isBoolean from 'lodash/isBoolean';
 import type {JsonSchemaBoolean, NodeEntity} from '../../../core';
 import {EmptyEntityValue, EntityContainer, LongValue, type LongValueProps} from '../../components';
 
-export interface BooleanValueProps extends Omit<LongValueProps, 'qa' | 'value'> {
+export interface BooleanValueProps extends Omit<LongValueProps, 'value'> {
     valueDescriptions?: {
         true?: string;
         false?: string;
@@ -20,6 +20,7 @@ export interface BooleanValueProps extends Omit<LongValueProps, 'qa' | 'value'> 
 export const BooleanValue: NodeEntity<JsonSchemaBoolean, BooleanValueProps> = ({
     input,
     props,
+    qa,
     settings,
 }) => {
     const {valueDescriptions, viewColor, ...entityRestProps} = props;
@@ -44,10 +45,10 @@ export const BooleanValue: NodeEntity<JsonSchemaBoolean, BooleanValueProps> = ({
         <EntityContainer width="fit" fill="populated">
             <LongValue
                 variant={settings?.textVariant}
+                qa={qa}
                 {...entityRestProps}
                 value={value}
                 color={color}
-                qa={input.name}
             />
         </EntityContainer>
     );

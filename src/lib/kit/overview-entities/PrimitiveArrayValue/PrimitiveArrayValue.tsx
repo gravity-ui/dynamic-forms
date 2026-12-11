@@ -1,16 +1,19 @@
 import React from 'react';
 
 import type {JsonSchemaArray, NodeEntity} from '../../../core';
+import {getQaBase} from '../../../core';
 import {EmptyEntityValue, EntityContainer, LongValue, type LongValueProps} from '../../components';
 
-export interface PrimitiveArrayValueProps extends Omit<LongValueProps, 'qa' | 'value'> {
+export interface PrimitiveArrayValueProps extends Omit<LongValueProps, 'value'> {
     direction?: 'column' | 'row';
     enumDescriptions?: Record<string, string>;
 }
 
 export const PrimitiveArrayValue: NodeEntity<JsonSchemaArray, PrimitiveArrayValueProps> = ({
     input,
+    schema,
     props,
+    qa,
     settings,
 }) => {
     const {direction = 'row', enumDescriptions, ...restProps} = props;
@@ -37,10 +40,13 @@ export const PrimitiveArrayValue: NodeEntity<JsonSchemaArray, PrimitiveArrayValu
                 {values.map((item, index) => (
                     <LongValue
                         variant={settings?.textVariant}
+                        qa={getQaBase(
+                            `${input.name}[${index}]`,
+                            Array.isArray(schema.items) ? schema.items[index] : schema.items,
+                        )}
                         {...restProps}
                         key={`${item}-${index}`}
                         value={item}
-                        qa={`${input.name}[${index}]`}
                     />
                 ))}
             </EntityContainer>
@@ -51,9 +57,9 @@ export const PrimitiveArrayValue: NodeEntity<JsonSchemaArray, PrimitiveArrayValu
         <EntityContainer width="fit" fill="populated">
             <LongValue
                 variant={settings?.textVariant}
+                qa={qa}
                 {...restProps}
                 value={values.join(', ')}
-                qa={input.name}
             />
         </EntityContainer>
     );

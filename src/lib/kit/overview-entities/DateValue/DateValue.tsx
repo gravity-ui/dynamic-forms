@@ -8,13 +8,18 @@ import {EmptyEntityValue, EntityContainer, LongValue, type LongValueProps} from 
 import {DEFAULT_DATE_FORMAT} from '../../constants';
 import {parseDate} from '../../utils';
 
-export interface DateValueProps extends Omit<LongValueProps, 'qa' | 'value'> {
+export interface DateValueProps extends Omit<LongValueProps, 'value'> {
     format?: DatePickerProps['format'];
     outputFormat?: string;
     timeZone?: DatePickerProps['timeZone'];
 }
 
-export const DateValue: NodeEntity<JsonSchemaAny, DateValueProps> = ({input, props, settings}) => {
+export const DateValue: NodeEntity<JsonSchemaAny, DateValueProps> = ({
+    input,
+    props,
+    qa,
+    settings,
+}) => {
     const {
         format = DEFAULT_DATE_FORMAT,
         outputFormat,
@@ -36,9 +41,9 @@ export const DateValue: NodeEntity<JsonSchemaAny, DateValueProps> = ({input, pro
         <EntityContainer width="fit" fill="populated">
             <LongValue
                 variant={settings?.textVariant}
+                qa={qa}
                 {...restProps}
                 value={date.format(format)}
-                qa={input.name}
             />
         </EntityContainer>
     );
