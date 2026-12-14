@@ -150,10 +150,15 @@ test.describe('SchemaRenderer RangeInput', () => {
             await component.getByRole('spinbutton').first().fill('30');
             await component.getByRole('spinbutton').first().blur();
             await expect(component.getByTestId('form-value')).toHaveText('{"from":30,"to":70}');
-            await expect(component.getByRole('spinbutton').last()).toHaveAttribute(
-                'aria-valuemin',
-                '30',
-            );
+            const upper = component.getByRole('spinbutton').last();
+            await upper.fill('25');
+            await upper.blur();
+            await expect(upper).toHaveValue('25');
+            await expect(upper).toHaveAttribute('aria-invalid', 'true');
+
+            await upper.fill('70');
+            await upper.blur();
+            await expect(upper).not.toHaveAttribute('aria-invalid', 'true');
         }
         {
             const component = grid.getByRole('region', {
