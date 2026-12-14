@@ -64,7 +64,22 @@ export const StringNumberWithScaleInput: NodeEntity<
         return null;
     }, [defaultType, viewType, scale]);
 
-    const [scaleValue, setScaleValue] = React.useState(scaleKit?.viewType || []);
+    const [scaleValue, setScaleValue] = React.useState(() => {
+        if (!scaleKit || (viewType && scaleKit.scale[viewType]) || !isStringNumber(inputValue)) {
+            return scaleKit?.viewType || [];
+        }
+
+        let initialType = scaleKit.defaultType;
+        for (const [type, {factor}] of Object.entries(scaleKit.scale)) {
+            if (
+                new Decimal(factor).gt(scaleKit.scale[initialType].factor) &&
+                new Decimal(inputValue).gte(factor)
+            ) {
+                initialType = type;
+            }
+        }
+        return [initialType];
+    });
 
     const scaleOptions = React.useMemo(() => {
         return Object.entries(scaleKit?.scale || {}).map(([key, value]) => ({
