@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.2.1](https://github.com/gravity-ui/dynamic-forms/compare/v6.2.0...v6.2.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* preserve entered numbers and restore automatic unit selection ([#483](https://github.com/gravity-ui/dynamic-forms/issues/483)) ([64b9b02](https://github.com/gravity-ui/dynamic-forms/commit/64b9b0200c514daea8e09ca7e3689286fea78354))
+
 ## [6.2.0](https://github.com/gravity-ui/dynamic-forms/compare/v6.1.0...v6.2.0) (2026-12-11)
 
 
