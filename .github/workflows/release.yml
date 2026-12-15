@@ -2,7 +2,9 @@ name: Release
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - v[0-9]*
 
 jobs:
   release:
@@ -12,7 +14,10 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: gravity-ui/release-action@v2
+      - name: Release from ${{ github.ref_name }}
+        uses: gravity-ui/release-action@v2
         with:
           github-token: ${{ secrets.GRAVITY_UI_BOT_GITHUB_TOKEN }}
           node-version: 24
+          default-branch: ${{ github.ref_name != 'main' && github.ref_name || null }}
+          npm-dist-tag: ${{ github.ref_name != 'main' && 'untagged' || 'latest' }}
