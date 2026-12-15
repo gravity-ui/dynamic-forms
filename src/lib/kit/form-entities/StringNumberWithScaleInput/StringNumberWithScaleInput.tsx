@@ -37,13 +37,22 @@ export const StringNumberWithScaleInput: NodeEntity<
     const {disabled} = schema.nodeParameters?.flags || {};
 
     const scaleKit = React.useMemo(() => {
-        if (scale) {
+        if (scale && defaultType && isStringNumber(scale[defaultType]?.factor)) {
             const preparedScale: Record<string, {title: string; factor: string}> = {};
+            let autoViewType: string | undefined;
             let minScaleLength = 0;
 
             Object.entries(scale).forEach(([key, value]) => {
                 if (isStringNumber(value.factor)) {
                     preparedScale[key] = value;
+
+                    if (
+                        isStringNumber(inputValue) &&
+                        new Decimal(inputValue).gte(value.factor) &&
+                        new Decimal(value.factor).gt(scale[autoViewType ?? defaultType].factor)
+                    ) {
+                        autoViewType = key;
+                    }
 
                     if ((value.title || key).length * 12 > minScaleLength) {
                         minScaleLength = (value.title || key).length * 12;
@@ -51,18 +60,18 @@ export const StringNumberWithScaleInput: NodeEntity<
                 }
             });
 
-            if (defaultType && preparedScale[defaultType]) {
-                return {
-                    scale: preparedScale,
-                    defaultType,
-                    viewType: viewType && preparedScale[viewType] ? [viewType] : [defaultType],
-                    minScaleLength: `${minScaleLength + 60}px`,
-                };
-            }
+            return {
+                scale: preparedScale,
+                defaultType,
+                viewType: [
+                    autoViewType ?? (viewType && preparedScale[viewType] ? viewType : defaultType),
+                ],
+                minScaleLength: `${minScaleLength + 60}px`,
+            };
         }
 
         return null;
-    }, [defaultType, viewType, scale]);
+    }, [defaultType, viewType, scale, inputValue]);
 
     const [scaleValue, setScaleValue] = React.useState(scaleKit?.viewType || []);
 

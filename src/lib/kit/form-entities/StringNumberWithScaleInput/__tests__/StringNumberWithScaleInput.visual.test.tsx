@@ -87,7 +87,7 @@ test.describe('SchemaRenderer StringNumberWithScaleInput', () => {
                 },
             },
             {
-                label: 'omitting viewType uses defaultType',
+                label: 'omitting viewType selects a suitable scale',
                 props: {
                     schema: {
                         ...schema,
@@ -225,12 +225,12 @@ test.describe('SchemaRenderer StringNumberWithScaleInput', () => {
         }
         {
             const component = grid.getByRole('region', {
-                name: 'omitting viewType uses defaultType',
+                name: 'omitting viewType selects a suitable scale',
                 exact: true,
             });
 
-            await expect(component.getByRole('textbox')).toHaveValue('1500');
-            await expect(component.locator('button[aria-haspopup="listbox"]')).toHaveText('m');
+            await expect(component.getByRole('textbox')).toHaveValue('1.5');
+            await expect(component.locator('button[aria-haspopup="listbox"]')).toHaveText('km');
             await expect(component.getByTestId('form-value')).toHaveText(JSON.stringify(value));
         }
         {
