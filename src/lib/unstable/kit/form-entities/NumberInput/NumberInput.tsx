@@ -40,9 +40,6 @@ export const NumberInput: NodeEntity<JsonSchemaNumber, NumberInputProps> = ({
     return (
         <EntityContainer width="max" className={b({error: getBooleanValidationState(meta)})}>
             <UIKitNumberInput
-                min={schema.minimum}
-                max={schema.maximum}
-                step={schema.multipleOf || 1}
                 placeholder={`${schema.examples?.[0] || ''}`}
                 disabled={disabled || schema.readOnly}
                 allowDecimal
